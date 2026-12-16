@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="en" data-theme="mono">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noman Shah · Software developer</title>
+<meta name="description" content="Since 2012: SaaS platforms, internal business systems, a simulation game, wikis and social networks on the web side. Beyond it, crawlers, command-line tools, browser extensions, GPU experiments, rating models and a calculator that prints every step of its working. Mostly Python and Django, with training in physics.">
+<meta property="og:title" content="Noman Shah · Software developer">
+<meta property="og:description" content="Since 2012: SaaS platforms, internal business systems, a simulation game, wikis and social networks on the web side. Beyond it, crawlers, command-line tools, browser extensions, GPU experiments, rating models and a calculator that prints every step of its working. Mostly Python and Django, with training in physics.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237a1f2e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="paper.css" id="css-paper">
+<link rel="stylesheet" href="monograph.css" id="css-mono">
+<style>
+@font-face{font-family:"STIX Two Text";src:url(fonts/stix.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:300 700;font-display:swap}
+html[data-theme=paper] #theme-mono,html[data-theme=mono] #theme-paper{display:none}
+/* While the opening choice is on screen the page behind it stays out of sight. */
+html.choosing{overflow:hidden}
+html.choosing #theme-paper,html.choosing #theme-mono,html.choosing #theme-switch{visibility:hidden}
+
+/* The opening choice. Both designs are drawn full size, one on top of the other; the left half of the window
+   shows the left half of one and the right half shows the right half of the other. One button sits on the seam. */
+html.preview #theme-switch{display:none}
+#chooser{position:fixed;inset:0;z-index:100;overflow:hidden;background:#fff;--shift:min(31.25rem,calc(50vw + 1.25rem));font:400 1rem/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .25s}
+#chooser.gone{opacity:0}
+#chooser iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;transition:clip-path .6s cubic-bezier(.6,0,.2,1),transform .6s cubic-bezier(.6,0,.2,1)}
+#chooser iframe[data-theme=paper]{clip-path:inset(0 50% 0 0)}
+#chooser iframe[data-theme=mono]{transform:translateX(var(--shift));clip-path:inset(0 0 0 calc(50% - var(--shift)))}
+#chooser .seam{position:absolute;left:50%;top:0;bottom:0;width:2px;translate:-1px 0;background:#111;transition:opacity .2s}
+#chooser .split{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;grid-template-columns:1fr 1fr;width:min(30rem,calc(100% - 1.5rem));border-radius:22px;overflow:hidden;box-shadow:0 0 0 2px #111,0 30px 80px -12px rgb(0 0 0/.5),0 6px 18px rgb(0 0 0/.18);transition:opacity .2s}
+#chooser .split::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;translate:-1px 0;background:#111;pointer-events:none}
+#chooser .split p{position:relative;z-index:1;grid-column:1/-1;margin:0;padding:.75rem 1rem .7rem;background:#111;color:#fff;font:500 .6875rem/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center}
+#chooser .split button{display:grid;justify-items:center;gap:.6rem;padding:1.7rem 1.25rem 1.6rem;border:0;cursor:pointer;transition:background .18s,color .18s}
+#chooser .split button b{font-size:1.9rem;line-height:1;font-weight:600;letter-spacing:-.01em}
+#chooser .split button i{margin-top:.35rem;padding:.5rem 1.1rem;border:1.5px solid currentColor;border-radius:999px;font:600 .6875rem/1 system-ui,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;transition:background .18s,color .18s}
+#chooser .split button[data-theme=paper]{background:#fcfcfa;color:#15171c;font-family:"STIX Two Text",Georgia,serif}
+#chooser .split button[data-theme=mono]{background:#fbf9f3;color:#1b1a17;font-family:Newsreader,Georgia,serif}
+#chooser .split button[data-theme=mono] b{font-weight:500;font-size:2rem}
+#chooser .split button[data-theme=paper] i{color:#b3261e}
+#chooser .split button[data-theme=mono] i{color:#7a1f2e}
+#chooser .split button[data-theme=paper]:hover,#chooser .split button[data-theme=paper]:focus-visible{background:#b3261e;color:#fff;outline:0}
+#chooser .split button[data-theme=mono]:hover,#chooser .split button[data-theme=mono]:focus-visible{background:#7a1f2e;color:#fff;outline:0}
+#chooser .split button:hover i,#chooser .split button:focus-visible i{background:#fff;border-color:#fff}
+#chooser .split button[data-theme=paper]:hover i,#chooser .split button[data-theme=paper]:focus-visible i{color:#b3261e}
+#chooser .split button[data-theme=mono]:hover i,#chooser .split button[data-theme=mono]:focus-visible i{color:#7a1f2e}
+@media (max-width:30rem){#chooser .split button{padding:1.1rem .6rem}#chooser .split button b{font-size:1.4rem!important}}
+#chooser.going .split,#chooser.going .seam{opacity:0}
+#chooser.going iframe[data-theme=paper]{clip-path:inset(0 100% 0 0)}
+#chooser.going iframe[data-theme=mono]{clip-path:inset(0 0 0 100%)}
+#chooser.going iframe.chosen{clip-path:inset(0);transform:none}
+
+/* Where the choice lives afterwards. */
+#theme-switch{position:fixed;right:1.1rem;bottom:1.1rem;z-index:50;display:flex;align-items:center;gap:.6rem;padding:.7rem 1.15rem .7rem .9rem;border:0;border-radius:999px;background:#111;color:#fff;font:500 .875rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 8px 28px -6px rgb(0 0 0/.55),0 0 0 1px rgb(255 255 255/.14) inset;transition:transform .15s,background .15s}
+#theme-switch::before{content:"";width:1.15rem;height:1.15rem;border-radius:50%;border:1.5px solid #fff;background:linear-gradient(90deg,#fff 50%,transparent 50%)}
+#theme-switch:hover{transform:translateY(-2px);background:#2a2a2a}
+#theme-switch:hover::before{transform:rotate(180deg)}
+#theme-switch::before{transition:transform .3s}
+#theme-switch:focus-visible{outline:2px solid #4c8dff;outline-offset:3px}
+#theme-switch.hint{animation:ring 1.2s ease-out 3}
+#theme-switch.hint::after{content:"Switch design here at any time";position:absolute;right:0;bottom:calc(100% + .75rem);padding:.6rem .85rem;border-radius:10px;background:#fff;color:#111;font-weight:500;white-space:nowrap;box-shadow:0 8px 28px -6px rgb(0 0 0/.45),0 0 0 1px rgb(0 0 0/.08)}
+@keyframes ring{0%{box-shadow:0 8px 28px -6px rgb(0 0 0/.55),0 0 0 0 rgb(76 141 255/.75)}100%{box-shadow:0 8px 28px -6px rgb(0 0 0/.55),0 0 0 20px rgb(76 141 255/0)}}
+/* The chosen button, travelling to its corner. */
+.fly{position:fixed;z-index:120;left:0;top:0;display:grid;place-items:center;border-radius:14px;box-shadow:0 8px 28px -6px rgb(0 0 0/.55);background:#111;color:#fff;font:500 1rem system-ui,sans-serif;transform-origin:0 0;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .2s .55s;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#chooser,#chooser iframe,.fly{transition:none}#theme-switch.hint{animation:none}}
+@media print{#theme-switch,#chooser{display:none}}
+</style>
+<script>
+// Runs before the page is drawn, so the remembered design appears without a flash of the other one.
+(function () {
+  var theme = 'mono'
+  try { theme = localStorage.getItem('theme') || theme } catch (e) {}
+  if (theme !== 'paper' && theme !== 'mono') theme = 'mono'
+  // index.html?preview=paper (or mono) shows one design with no chooser: the chooser itself uses this.
+  var preview = new URLSearchParams(location.search).get('preview')
+  if (preview === 'paper' || preview === 'mono') { theme = preview; document.documentElement.classList.add('preview') }
+  else {
+    // The choice is offered once each time the site is opened; reloading in the same tab does not ask again.
+    var asked = null
+    try { asked = sessionStorage.getItem('asked') } catch (e) {}
+    if (!asked) document.documentElement.classList.add('choosing')
+  }
+  document.documentElement.dataset.theme = theme
+  document.getElementById('css-paper').disabled = theme !== 'paper'
+  document.getElementById('css-mono').disabled = theme !== 'mono'
+})()
+</script>
+<script defer src="paper.js"></script>
+<script defer src="monograph.js"></script>
+<script defer src="switch.js"></script>
+</head>
+<body>
+<button type="button" id="theme-switch"></button>
+<div id="theme-paper">
+<aside class="side">
+<p class="who">Noman Shah</p>
+<p class="role">Software developer<br>Dammam, Saudi Arabia</p>
+<nav aria-label="Contents">
+<ol>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#areas">Areas of work</a></li>
+<li><a href="#experience">Positions held</a></li>
+<li><a href="#work">Systems in detail</a><ol><li><a href="#statecraft-study">StateCraft</a></li><li><a href="#science-toolkit-study">Science Toolkit</a></li><li><a href="#esad-management-systems-study">ESAD management systems</a></li><li><a href="#djaodjin-survey-platform-study">DjaoDjin platform</a></li></ol></li>
+<li><a href="#table">Chart of projects</a></li>
+<li><a href="#methods">Methods and tools</a></li>
+<li><a href="#contact">Contact</a></li>
+</ol>
+</nav>
+<p class="out"><a href="mailto:nbukhari1996@gmail.com">Email</a><a href="https://github.com/nbukhari1996-personal" target="_blank" rel="noopener">GitHub</a><a href="Noman-Shah-Resume.pdf" target="_blank" rel="noopener">Résumé</a></p>
+</aside>
+<main>
+<section id="abstract">
+<h1>Web development at the core. Data, automation, machine learning and scientific software around it.</h1>
+<p class="abs">Since 2012: SaaS platforms, internal business systems, a simulation game, wikis and social networks on the web side. Beyond it, crawlers, command-line tools, browser extensions, GPU experiments, rating models and a calculator that prints every step of its working. Mostly Python and Django, with training in physics.</p>
+</section>
+
+<section id="areas">
+<h2><span class="sn">1</span>Areas of work</h2>
+<ol class="areas">
+<li><h3>Web applications and SaaS</h3><p>Django back ends, REST APIs, server-rendered and Vue front ends, sign-in, payments and deployment, from the data model to the page.</p><p class="see"><a href="#statecraft">StateCraft</a><a href="#djaodjin-survey-platform">DjaoDjin platform</a><a href="#razerio">RazerIO</a><a href="#41664">41664</a></p></li>
+<li><h3>Systems where the numbers must add up</h3><p>Double-entry ledgers, billing and tax logic, kept correct under concurrent use with database locking and tested on PostgreSQL.</p><p class="see"><a href="#statecraft">StateCraft</a><a href="#djaodjin-survey-platform">DjaoDjin platform</a></p></li>
+<li><h3>Internal tools for organisations</h3><p>Approval workflows, document control, asset and project tracking, CRM and warehouse tooling, designed around how the work is actually done.</p><p class="see"><a href="#esad-management-systems">ESAD management systems</a><a href="#outreach-crm">Outreach CRM</a></p></li>
+<li><h3>Scientific and data software</h3><p>Symbolic maths, units and constants, rating models and visualisation, drawing on a physics background.</p><p class="see"><a href="#science-toolkit">Science Toolkit</a><a href="#football-elo">International football ratings</a><a href="#gpu-neural-network">GPU neural network prototype</a></p></li>
+<li><h3>Automation and data collection</h3><p>Crawlers with auditable output, browser automation that knows when to hand over to a person, and command-line tools.</p><p class="see"><a href="#document-archive-crawler">Document archive crawler</a><a href="#shopify-contact-assistant">Shopify contact assistant</a><a href="#game-request-automation">Game request automation</a></p></li>
+<li><h3>Design, QA and delivery</h3><p>Interface design, Arabic and English front ends, QA and search optimisation alongside the backend work.</p><p class="see"><a href="#esad-it-hub">ESAD IT Hub</a><a href="#esad-mobile-qa">ESAD mobile app QA</a><a href="#cims-3pl">Cims 3PL website</a></p></li>
+</ol>
+</section>
+
+<section id="experience">
+<h2><span class="sn">2</span>Positions held</h2>
+<article class="post">
+<h3><span class="sn">2.1</span>ESAD Services Group</h3>
+<p class="meta"><b>Application Developer</b><span>Apr 2026 – Nov 2026</span><span>Dhahran, Saudi Arabia</span></p>
+<ul>
+<li>Designed and led early development of four in-house management systems (assets, projects, documents, contracts) on a shared workflow and approval engine, planned for 250 users, replacing paper forms, Excel tracking and email approvals.</li>
+<li>Built the company IT portal in Arabic and English; contributed to the corporate website and SharePoint intranet.</li>
+<li>Trained in Dynamics 365 Finance &amp; Operations and wrote X++ customisations during the company-wide rollout.</li>
+<li>Audited the UI/UX of the consumer app Hader Pro and produced new interface designs.</li>
+<li>Ran pre-launch QA on two mobile apps: 85+ severity-ranked defects logged, 16 high-priority and one critical.</li>
+</ul>
+</article>
+<article class="post">
+<h3><span class="sn">2.2</span>DjaoDjin</h3>
+<p class="meta"><b>Software Developer</b><span>Aug 2023 – May 2024</span><span>San Francisco, CA</span></p>
+<ul>
+<li>Shipped core features for an ESG survey and analytics SaaS used by 45+ California power companies, with contributions to three open-source packages.</li>
+<li>Survey workflows, learning-progress tracking and analytics.</li>
+<li>REST APIs and UI for account management, role-based access, and data import/export (CSV, PPTX, DOCX).</li>
+<li>Extended Stripe-based billing with multi-currency support, financial reporting and usage alerts.</li>
+</ul>
+</article>
+<article class="post">
+<h3><span class="sn">2.3</span>Cims 3PL</h3>
+<p class="meta"><b>Operations &amp; Technology</b><span>2021 – 2023, 2024 – 2025</span><span>Houston, TX</span></p>
+<ul>
+<li>Introduced barcode scanning and in-house inventory tools in the warehouse.</li>
+<li>Built and maintained the company website; organic traffic grew approximately 1,600% year over year through SEO.</li>
+<li>Worked across logistics operations, customer communication and acquisition, procurement and vendor coordination.</li>
+</ul>
+</article>
+</section>
+
+<section id="work">
+<h2><span class="sn">3</span>Systems in detail</h2>
+<article class="exp" id="statecraft-study">
+<h3><span class="sn">3.1</span>StateCraft</h3>
+<p class="lede">A browser-based political and economic simulation in which every unit of money and every good sits on one double-entry ledger.</p>
+<div class="cols">
+<div class="prose">
+<p>Players run businesses, work shifts, trade goods, own and lease land, pass laws and elect governments. A single sale can move inventory, pay the seller and split tax between a city, a region and a country, so the accounting has to be exact and has to stay exact under concurrent play.</p>
+<p>The server decides everything, every meaningful action is logged for review, and game numbers are tunable without a deploy.</p>
+<div class="eqn"><p class="eq"><span class="big">∑</span><sub>i</sub> Δ<i>b</i><sub>i</sub> = 0</p><p class="where">Conservation: the changes Δ<i>b</i><sub>i</sub> one transaction makes to account balances sum to zero for every asset. The database refuses a posting that does not.</p></div>
+</div>
+<table class="qty">
+<caption>Quantities</caption>
+<tr><th>2,930</th><td>automated tests, run in parallel on PostgreSQL</td></tr>
+<tr><th>100M+</th><td>ledger rows in a load test, a 38 GB database</td></tr>
+<tr><th>171</th><td>data models across 32 Django apps</td></tr>
+<tr><th>50</th><td>feature areas built, from banking to treaties</td></tr>
+<tr><th>51</th><td>countries, with 491 regions and 534 cities</td></tr>
+</table>
+</div>
+<figure class="shots">
+<a class="frame" href="img/sc-game.webp" target="_blank" rel="noopener"><img src="img/sc-game.webp" alt="StateCraft: Game home" loading="lazy"></a>
+<figcaption>StateCraft: <span class="cap">Game home</span></figcaption>
+<div class="tabs" role="group" aria-label="StateCraft screenshots">
+<button type="button" data-src="img/sc-game.webp" aria-pressed="true">Game home</button><button type="button" data-src="img/sc-country.webp" aria-pressed="false">Country page</button><button type="button" data-src="img/sc-political.webp" aria-pressed="false">Map study: political</button><button type="button" data-src="img/Network.jpg" aria-pressed="false">Map study: trade</button><button type="button" data-src="img/Model.jpg" aria-pressed="false">Map study: district</button><button type="button" data-src="img/sc-registry.webp" aria-pressed="false">Map study: registry</button><button type="button" data-src="img/sc-buildings.webp" aria-pressed="false">Building set</button>
+</div>
+</figure>
+<figure class="tbl">
+<table>
+<thead><tr><th>Account</th><th class="num">Currency</th><th class="num">Bread</th></tr></thead>
+<tbody>
+<tr><td>Buyer</td><td class="num">−110.00</td><td class="num">+10</td></tr>
+<tr><td>Seller</td><td class="num">+100.00</td><td class="num">−10</td></tr>
+<tr><td>City treasury</td><td class="num">+5.00</td><td class="num"></td></tr>
+<tr><td>Region treasury</td><td class="num">+3.00</td><td class="num"></td></tr>
+<tr><td>Country treasury</td><td class="num">+2.00</td><td class="num"></td></tr>
+</tbody>
+<tfoot><tr><td>Sum</td><td class="num">0.00</td><td class="num">0</td></tr></tfoot>
+</table>
+<figcaption>One market sale as a single transaction, with illustrative figures. Money and goods move together, and the sales tax is three more legs of the same posting rather than a second one.</figcaption>
+</figure>
+<ol class="parts">
+<li><b>Ledger.</b> Every balance change goes through one posting function. It checks that entries balance per asset, locks accounts in a fixed order, refuses overdrafts, and saves the transaction, entries and balances together. Goods are assets on the same ledger. A tax is extra legs of the payment’s own transaction, never a second posting, and money can be created in only four places.</li>
+<li><b>Concurrency.</b> One list names every kind of row the game locks and the order they may be taken in. A recorder runs in every test and fails any code path that breaks the order. Web requests get a 5-second lock wait and a 30-second statement limit; a request that hits one is rolled back and told to retry.</li>
+<li><b>Production and trade.</b> Blueprints turn inputs into goods over worked shifts, from extracting hidden resource deposits to finished products. Licensed carriers quote freight over the player-built road network, with import, export and transit taxes and embargoes along the route.</li>
+<li><b>Government and law.</b> Elections with candidacy, signatures, secret ballots and runoffs. Legislatures pass laws, tax rates and subsidies at national, regional and city level. Courts, licences, political parties and treaties between countries are all in play.</li>
+<li><b>Finance.</b> Banks take deposits and make loans against a rate cap and a reserve check. Licensed exchanges trade currencies. Sales, income, lease, land-transfer and trade taxes are set by law at each level of government.</li>
+<li><b>Statistics.</b> An hourly job reads the ledger into figure tables at four grains (hour, day, week, month), so no page ever queries the ledger for a chart. Chart options are built on the server and drawn by ECharts.</li>
+<li><b>World and map.</b> A PostGIS world built from Natural Earth, with city populations cross-checked against Wikidata on import. Land is a grid of cells that can be bought, leased and built on, shown on a MapLibre map with property, resource and road layers.</li>
+<li><b>Operations.</b> A staff portal with roles, an action log, moderation queues and support tickets. A job worker retries each failed item and surfaces it to staff. A full ledger check can be run at any time without touching game state.</li>
+</ol>
+<p class="stack">Python · Django 6 · PostgreSQL 17 · PostGIS · HTMX · Bootstrap · MapLibre GL JS · ECharts · Three.js · pytest</p>
+
+</article>
+<article class="exp" id="science-toolkit-study">
+<h3><span class="sn">3.2</span>Science Toolkit</h3>
+<p class="lede">A web calculator for science and maths that shows its working: exact answers, the formula used, step-by-step solutions and plots.</p>
+<div class="cols">
+<div class="prose">
+<p>One input box takes “5 ft to m”, “speed of light” or “derivative of sin(x)^2” and routes it to the right tool. The maths engine solves, simplifies, factors, differentiates, integrates and takes limits and sums with SymPy, with worked steps for derivatives and integrals.</p>
+<p>Every computation runs in a separate process with a five-second limit, so a hard input cannot tie up the server. Unit tests, Playwright browser tests in CI, and a benchmark of roughly 100 inputs, including deliberately expensive ones, cover the engine and the interface.</p>
+<div class="eqn"><p class="eq"><span class="frac"><span>d</span><span>d<i>x</i></span></span> sin<sup>2</sup><i>x</i> = 2 sin <i>x</i> cos <i>x</i> = sin 2<i>x</i></p><p class="where">The worked example: the engine names the chain rule, applies it and simplifies.</p></div>
+</div>
+<table class="qty">
+<caption>Quantities</caption>
+<tr><th>5 s</th><td>hard limit on every computation</td></tr>
+<tr><th>~100</th><td>inputs in the engine benchmark</td></tr>
+<tr><th>2022</th><td>CODATA constants, with uncertainties</td></tr>
+</table>
+</div>
+<figure class="shots">
+<a class="frame" href="img/science.webp" target="_blank" rel="noopener"><img src="img/science.webp" alt="Science Toolkit: Home" loading="lazy"></a>
+<figcaption>Science Toolkit: <span class="cap">Home</span></figcaption>
+<div class="tabs" role="group" aria-label="Science Toolkit screenshots">
+<button type="button" data-src="img/science.webp" aria-pressed="true">Home</button><button type="button" data-src="img/math.webp" aria-pressed="false">Worked derivative</button><button type="button" data-src="img/science-constants.webp" aria-pressed="false">Physical constants</button>
+</div>
+</figure>
+<figure class="plot">
+<svg viewBox="0 0 640 250" role="img" aria-label="Plot of sine squared x and its derivative sine 2x from 0 to 2 pi">
+<g class="axis">
+<line x1="46" y1="116" x2="548" y2="116"/><line x1="46" y1="16" x2="46" y2="216"/>
+<line x1="46" y1="112" x2="46" y2="120"/><text x="46" y="240" text-anchor="middle">0</text><line x1="171.5" y1="112" x2="171.5" y2="120"/><text x="171.5" y="240" text-anchor="middle">π/2</text><line x1="297" y1="112" x2="297" y2="120"/><text x="297" y="240" text-anchor="middle">π</text><line x1="422.5" y1="112" x2="422.5" y2="120"/><text x="422.5" y="240" text-anchor="middle">3π/2</text><line x1="548" y1="112" x2="548" y2="120"/><text x="548" y="240" text-anchor="middle">2π</text>
+<line x1="42" y1="202.95652173913044" x2="46" y2="202.95652173913044"/><text x="37" y="206.95652173913044" text-anchor="end">−1</text><line x1="42" y1="116" x2="46" y2="116"/><text x="37" y="120" text-anchor="end">0</text><line x1="42" y1="29.04347826086956" x2="46" y2="29.04347826086956"/><text x="37" y="33.04347826086956" text-anchor="end">1</text>
+<text x="558" y="240" class="it">x</text>
+</g>
+<path class="f" d="M46.0 116.0L48.1 115.9L50.2 115.8L52.3 115.5L54.4 115.0L56.5 114.5L58.5 113.9L60.6 113.1L62.7 112.2L64.8 111.3L66.9 110.2L69.0 109.0L71.1 107.7L73.2 106.3L75.3 104.8L77.4 103.3L79.5 101.6L81.6 99.9L83.7 98.1L85.7 96.2L87.8 94.3L89.9 92.3L92.0 90.2L94.1 88.1L96.2 86.0L98.3 83.8L100.4 81.6L102.5 79.3L104.6 77.1L106.7 74.8L108.8 72.5L110.8 70.2L112.9 68.0L115.0 65.7L117.1 63.5L119.2 61.3L121.3 59.1L123.4 56.9L125.5 54.8L127.6 52.8L129.7 50.8L131.8 48.8L133.8 47.0L135.9 45.2L138.0 43.4L140.1 41.8L142.2 40.2L144.3 38.7L146.4 37.3L148.5 36.1L150.6 34.9L152.7 33.8L154.8 32.8L156.9 31.9L158.9 31.2L161.0 30.5L163.1 30.0L165.2 29.6L167.3 29.3L169.4 29.1L171.5 29.0L173.6 29.1L175.7 29.3L177.8 29.6L179.9 30.0L182.0 30.5L184.1 31.2L186.1 31.9L188.2 32.8L190.3 33.8L192.4 34.9L194.5 36.1L196.6 37.3L198.7 38.7L200.8 40.2L202.9 41.8L205.0 43.4L207.1 45.2L209.2 47.0L211.2 48.8L213.3 50.8L215.4 52.8L217.5 54.8L219.6 56.9L221.7 59.1L223.8 61.3L225.9 63.5L228.0 65.7L230.1 68.0L232.2 70.2L234.3 72.5L236.3 74.8L238.4 77.1L240.5 79.3L242.6 81.6L244.7 83.8L246.8 86.0L248.9 88.1L251.0 90.2L253.1 92.3L255.2 94.3L257.3 96.2L259.4 98.1L261.4 99.9L263.5 101.6L265.6 103.3L267.7 104.8L269.8 106.3L271.9 107.7L274.0 109.0L276.1 110.2L278.2 111.3L280.3 112.2L282.4 113.1L284.4 113.9L286.5 114.5L288.6 115.0L290.7 115.5L292.8 115.8L294.9 115.9L297.0 116.0L299.1 115.9L301.2 115.8L303.3 115.5L305.4 115.0L307.5 114.5L309.6 113.9L311.6 113.1L313.7 112.2L315.8 111.3L317.9 110.2L320.0 109.0L322.1 107.7L324.2 106.3L326.3 104.8L328.4 103.3L330.5 101.6L332.6 99.9L334.6 98.1L336.7 96.2L338.8 94.3L340.9 92.3L343.0 90.2L345.1 88.1L347.2 86.0L349.3 83.8L351.4 81.6L353.5 79.3L355.6 77.1L357.7 74.8L359.8 72.5L361.8 70.2L363.9 68.0L366.0 65.7L368.1 63.5L370.2 61.3L372.3 59.1L374.4 56.9L376.5 54.8L378.6 52.8L380.7 50.8L382.8 48.8L384.9 47.0L386.9 45.2L389.0 43.4L391.1 41.8L393.2 40.2L395.3 38.7L397.4 37.3L399.5 36.1L401.6 34.9L403.7 33.8L405.8 32.8L407.9 31.9L409.9 31.2L412.0 30.5L414.1 30.0L416.2 29.6L418.3 29.3L420.4 29.1L422.5 29.0L424.6 29.1L426.7 29.3L428.8 29.6L430.9 30.0L433.0 30.5L435.1 31.2L437.1 31.9L439.2 32.8L441.3 33.8L443.4 34.9L445.5 36.1L447.6 37.3L449.7 38.7L451.8 40.2L453.9 41.8L456.0 43.4L458.1 45.2L460.1 47.0L462.2 48.8L464.3 50.8L466.4 52.8L468.5 54.8L470.6 56.9L472.7 59.1L474.8 61.3L476.9 63.5L479.0 65.7L481.1 68.0L483.2 70.2L485.3 72.5L487.3 74.8L489.4 77.1L491.5 79.3L493.6 81.6L495.7 83.8L497.8 86.0L499.9 88.1L502.0 90.2L504.1 92.3L506.2 94.3L508.3 96.2L510.4 98.1L512.4 99.9L514.5 101.6L516.6 103.3L518.7 104.8L520.8 106.3L522.9 107.7L525.0 109.0L527.1 110.2L529.2 111.3L531.3 112.2L533.4 113.1L535.5 113.9L537.5 114.5L539.6 115.0L541.7 115.5L543.8 115.8L545.9 115.9L548.0 116.0"/><path class="df" d="M46.0 116.0L48.1 111.4L50.2 106.9L52.3 102.4L54.4 97.9L56.5 93.5L58.5 89.1L60.6 84.8L62.7 80.6L64.8 76.5L66.9 72.5L69.0 68.6L71.1 64.9L73.2 61.3L75.3 57.8L77.4 54.5L79.5 51.4L81.6 48.4L83.7 45.7L85.7 43.1L87.8 40.7L89.9 38.5L92.0 36.6L94.1 34.8L96.2 33.3L98.3 32.0L100.4 30.9L102.5 30.1L104.6 29.5L106.7 29.2L108.8 29.0L110.8 29.2L112.9 29.5L115.0 30.1L117.1 30.9L119.2 32.0L121.3 33.3L123.4 34.8L125.5 36.6L127.6 38.5L129.7 40.7L131.8 43.1L133.8 45.7L135.9 48.4L138.0 51.4L140.1 54.5L142.2 57.8L144.3 61.3L146.4 64.9L148.5 68.6L150.6 72.5L152.7 76.5L154.8 80.6L156.9 84.8L158.9 89.1L161.0 93.5L163.1 97.9L165.2 102.4L167.3 106.9L169.4 111.4L171.5 116.0L173.6 120.6L175.7 125.1L177.8 129.6L179.9 134.1L182.0 138.5L184.1 142.9L186.1 147.2L188.2 151.4L190.3 155.5L192.4 159.5L194.5 163.4L196.6 167.1L198.7 170.7L200.8 174.2L202.9 177.5L205.0 180.6L207.1 183.6L209.2 186.3L211.2 188.9L213.3 191.3L215.4 193.5L217.5 195.4L219.6 197.2L221.7 198.7L223.8 200.0L225.9 201.1L228.0 201.9L230.1 202.5L232.2 202.8L234.3 203.0L236.3 202.8L238.4 202.5L240.5 201.9L242.6 201.1L244.7 200.0L246.8 198.7L248.9 197.2L251.0 195.4L253.1 193.5L255.2 191.3L257.3 188.9L259.4 186.3L261.4 183.6L263.5 180.6L265.6 177.5L267.7 174.2L269.8 170.7L271.9 167.1L274.0 163.4L276.1 159.5L278.2 155.5L280.3 151.4L282.4 147.2L284.4 142.9L286.5 138.5L288.6 134.1L290.7 129.6L292.8 125.1L294.9 120.6L297.0 116.0L299.1 111.4L301.2 106.9L303.3 102.4L305.4 97.9L307.5 93.5L309.6 89.1L311.6 84.8L313.7 80.6L315.8 76.5L317.9 72.5L320.0 68.6L322.1 64.9L324.2 61.3L326.3 57.8L328.4 54.5L330.5 51.4L332.6 48.4L334.6 45.7L336.7 43.1L338.8 40.7L340.9 38.5L343.0 36.6L345.1 34.8L347.2 33.3L349.3 32.0L351.4 30.9L353.5 30.1L355.6 29.5L357.7 29.2L359.8 29.0L361.8 29.2L363.9 29.5L366.0 30.1L368.1 30.9L370.2 32.0L372.3 33.3L374.4 34.8L376.5 36.6L378.6 38.5L380.7 40.7L382.8 43.1L384.9 45.7L386.9 48.4L389.0 51.4L391.1 54.5L393.2 57.8L395.3 61.3L397.4 64.9L399.5 68.6L401.6 72.5L403.7 76.5L405.8 80.6L407.9 84.8L409.9 89.1L412.0 93.5L414.1 97.9L416.2 102.4L418.3 106.9L420.4 111.4L422.5 116.0L424.6 120.6L426.7 125.1L428.8 129.6L430.9 134.1L433.0 138.5L435.1 142.9L437.1 147.2L439.2 151.4L441.3 155.5L443.4 159.5L445.5 163.4L447.6 167.1L449.7 170.7L451.8 174.2L453.9 177.5L456.0 180.6L458.1 183.6L460.1 186.3L462.2 188.9L464.3 191.3L466.4 193.5L468.5 195.4L470.6 197.2L472.7 198.7L474.8 200.0L476.9 201.1L479.0 201.9L481.1 202.5L483.2 202.8L485.3 203.0L487.3 202.8L489.4 202.5L491.5 201.9L493.6 201.1L495.7 200.0L497.8 198.7L499.9 197.2L502.0 195.4L504.1 193.5L506.2 191.3L508.3 188.9L510.4 186.3L512.4 183.6L514.5 180.6L516.6 177.5L518.7 174.2L520.8 170.7L522.9 167.1L525.0 163.4L527.1 159.5L529.2 155.5L531.3 151.4L533.4 147.2L535.5 142.9L537.5 138.5L539.6 134.1L541.7 129.6L543.8 125.1L545.9 120.6L548.0 116.0"/>
+<text class="lab" x="556" y="108">sin²x</text><text class="lab d" x="556" y="134">sin 2x</text>
+</svg>
+<figcaption>The worked example plotted: <i>f</i>(<i>x</i>) = sin<sup>2</sup><i>x</i> (solid) and its derivative <i>f</i>′(<i>x</i>) = sin 2<i>x</i> (dashed).</figcaption>
+</figure>
+
+<p class="stack">Python · Django · HTMX · SymPy · NumPy · SciPy · Pint · KaTeX · MathLive · Plotly · pytest · Playwright</p>
+<p class="links"><a href="https://science-toolkit-production.up.railway.app/" target="_blank" rel="noopener">Open the calculator</a><a href="https://github.com/nbukhari1996-personal/science-toolkit" target="_blank" rel="noopener">Source</a></p>
+</article>
+<article class="exp" id="esad-management-systems-study">
+<h3><span class="sn">3.3</span>ESAD management systems</h3>
+<p class="lede">Four internal systems for assets, projects, documents and contracts, built around one shared approval workflow.</p>
+<div class="cols">
+<div class="prose">
+<p>Design and early development for ESAD Services Group in Dhahran. Approvals show what is pending, what is overdue and the average time to a decision; each department keeps a view of its own work.</p>
+<p>The project system tracks work items with assignees, checklists and per-project custom fields. The asset register handles assignment, returns and warranty dates. The document centre takes new documents, change requests and non-conformance reports and tracks reviews as they fall due. The public demos run on sample records.</p>
+<div class="eqn"><p class="eq"><i>t̄</i> = <span class="frac"><span>1</span><span><i>n</i></span></span> <span class="big">∑</span><sub>k</sub> (<i>t</i><sub>decided</sub> − <i>t</i><sub>submitted</sub>)<sub>k</sub></p><p class="where">Time to decision, the figure the approvals home reports as a 30-day average.</p></div>
+</div>
+<table class="qty">
+<caption>Quantities</caption>
+<tr><th>4</th><td>systems on one workflow and approval engine</td></tr>
+<tr><th>250</th><td>planned users</td></tr>
+<tr><th>3</th><td>processes replaced: paper forms, Excel trackers, email approvals</td></tr>
+</table>
+</div>
+<figure class="shots">
+<a class="frame" href="img/approvals.webp" target="_blank" rel="noopener"><img src="img/approvals.webp" alt="ESAD management systems: Approvals" loading="lazy"></a>
+<figcaption>ESAD management systems: <span class="cap">Approvals</span></figcaption>
+<div class="tabs" role="group" aria-label="ESAD management systems screenshots">
+<button type="button" data-src="img/approvals.webp" aria-pressed="true">Approvals</button><button type="button" data-src="img/esad-projects-app.webp" aria-pressed="false">Projects</button><button type="button" data-src="img/esad-qhse.webp" aria-pressed="false">Documents</button><button type="button" data-src="img/assets.webp" aria-pressed="false">Assets</button>
+</div>
+</figure>
+
+
+<p class="stack">Workflow design · JavaScript · HTML · CSS · Bootstrap</p>
+<p class="links"><a href="https://esad-services-group.github.io/approvals.html" target="_blank" rel="noopener">Approvals demo</a><a href="https://esad-services-group.github.io/projects.html" target="_blank" rel="noopener">Projects demo</a><a href="https://esad-services-group.github.io/QHSE_demo.html" target="_blank" rel="noopener">Documents demo</a><a href="https://github.com/Esad-Services-Group/Esad-Services-Group.github.io" target="_blank" rel="noopener">Source</a></p>
+</article>
+<article class="exp" id="djaodjin-survey-platform-study">
+<h3><span class="sn">3.4</span>DjaoDjin platform</h3>
+<p class="lede">Survey, analytics and billing features for an ESG reporting platform used by 45+ California power companies.</p>
+<div class="cols">
+<div class="prose">
+<p>Ten months as a software developer on a San Francisco team whose platform is built in the open. The work spanned the survey product, the billing package underneath it and the account gateway in front of it.</p>
+
+</div>
+<table class="qty">
+<caption>Quantities</caption>
+<tr><th>45+</th><td>power companies on the platform</td></tr>
+<tr><th>3</th><td>open-source packages contributed to</td></tr>
+<tr><th>3</th><td>export formats: CSV, PPTX, DOCX</td></tr>
+</table>
+</div>
+
+
+<ol class="parts">
+<li><b>Surveys and analytics.</b> Survey workflows, learning-progress tracking and the analytics views built on the answers.</li>
+<li><b>Data exchange.</b> Import and export between the platform and spreadsheets, presentations and documents.</li>
+<li><b>Billing.</b> Multi-currency support, financial reporting and usage alerts on the Stripe-based subscription system.</li>
+<li><b>Accounts and access.</b> REST APIs and interfaces for account management and role-based access.</li>
+</ol>
+<p class="stack">Python · Django · Django REST Framework · Vue.js · Stripe</p>
+<p class="links"><a href="https://github.com/djaodjin/djaopsp" target="_blank" rel="noopener">djaopsp</a><a href="https://github.com/djaodjin/djaodjin-saas" target="_blank" rel="noopener">djaodjin-saas</a><a href="https://github.com/djaodjin/djaodjin-pages" target="_blank" rel="noopener">djaodjin-pages</a><a href="https://github.com/djaodjin/djaoapp" target="_blank" rel="noopener">djaoapp</a></p>
+</article>
+</section>
+
+<section id="table">
+<h2><span class="sn">4</span>Chart of projects</h2>
+<p class="note">Grouped by kind. Select an entry to read about it.</p>
+<div class="ptable">
+<div class="period" data-cat="web-and-saas"><h3>Web &amp; SaaS</h3><div class="els"><button type="button" class="el" id="science-toolkit" data-cat="web-and-saas" aria-pressed="false">
+<span class="no">1</span><span class="sy">Sc</span><span class="nm">Science Toolkit</span>
+<template><div class="card" data-cat="web-and-saas">
+<p class="cat">Web &amp; SaaS</p>
+<h3>Science Toolkit</h3>
+<p class="lede">Scientific calculator that shows the formula, exact result, steps and plot behind an answer.</p>
+<p>One input takes “5 ft to m”, “speed of light” or “derivative of sin(x)^2” and routes it to the right tool: a SymPy maths engine with worked steps, a unit converter that shows the conversion formula, and a table of CODATA 2022 physical constants with uncertainties.</p>
+<p>Every computation runs in a separate process with a five-second limit, so a hard input cannot tie up the server. Deployed on Railway behind gunicorn, with tests running in GitHub Actions.</p>
+<p class="stack">Python · Django · HTMX · SymPy · NumPy · SciPy · Pint · KaTeX · MathLive · Plotly · pytest · Playwright</p>
+<p class="links"><a href="https://science-toolkit-production.up.railway.app/" target="_blank" rel="noopener">Open calculator</a><a href="https://github.com/nbukhari1996-personal/science-toolkit" target="_blank" rel="noopener">Source</a></p>
+<div class="thumbs">
+<a href="img/science.webp" target="_blank" rel="noopener"><img src="img/science.webp" alt="Science Toolkit: Home" loading="lazy"><span>Home</span></a>
+<a href="img/math.webp" target="_blank" rel="noopener"><img src="img/math.webp" alt="Science Toolkit: Worked derivative" loading="lazy"><span>Worked derivative</span></a>
+<a href="img/science-constants.webp" target="_blank" rel="noopener"><img src="img/science-constants.webp" alt="Science Toolkit: Physical constants" loading="lazy"><span>Physical constants</span></a>
+</div>
+</div></template>
+</button>
+<button type="button" class="el" id="esad-management-systems" data-cat="web-and-saas" aria-pressed="false">
+<span class="no">2</span><span class="sy">Em</span><span class="nm">ESAD management systems</span>
+<template><div class="card" data-cat="web-and-saas">
+<p class="cat">Web &amp; SaaS</p>
+<h3>ESAD management systems</h3>
+<p class="lede">Four internal systems for assets, projects, documents and contracts on one approval workflow, planned for 250 users.</p>
+<p>Design and early development of a shared workflow and approval engine to replace paper forms, Excel trackers and email approvals. The approvals home shows pending and overdue decisions and the average time to a decision.</p>
+<p>The project system tracks work items with assignees, checklists and per-project custom fields; the asset register handles assignment, returns and warranty dates. The document centre takes new documents, change requests and non-conformance reports, and lists what is waiting for the reader’s approval or review. The public demos run on sample records stored in the browser.</p>
+<p class="stack">Workflow design · JavaScript · HTML · CSS · Bootstrap</p>
+<p class="links"><a href="https://esad-services-group.github.io/approvals.html" target="_blank" rel="noopener">Approvals demo</a><a href="https://esad-services-group.github.io/projects.html" target="_blank" rel="noopener">Projects demo</a><a href="https://esad-services-group.github.io/QHSE_demo.html" target="_blank" rel="noopener">Documents demo</a><a href="https://github.com/Esad-Services-Group/Esad-Services-Group.github.io" target="_blank" rel="noopener">Source</a></p>
+<div class="thumbs">
+<a href="img/approvals.webp" target="_blank" rel="noopener"><img src="img/approvals.webp" alt="ESAD management systems: Approvals" loading="lazy"><span>Approvals</span></a>
+<a href="img/esad-projects-app.webp" target="_blank" rel="noopener"><img src="img/esad-projects-app.webp" alt="ESAD management systems: Projects" loading="lazy"><span>Projects</span></a>
+<a href="img/esad-qhse.webp" target="_blank" rel="noopener"><img src="img/esad-qhse.webp" alt="ESAD management systems: Documents" loading="lazy"><span>Documents</span></a>
+<a href="img/documents.webp" target="_blank" rel="noopener"><img src="img/documents.webp" alt="ESAD management systems: Document library" loading="lazy"><span>Document library</span></a>
+<a href="img/assets.webp" target="_blank" rel="noopener"><img src="img/assets.webp" alt="ESAD management systems: Assets" loading="lazy"><span>Assets</span></a>
+</div>
+</div></template>
+</button>
+<button type="button" class="el" id="djaodjin-survey-platform" data-cat="web-and-saas" aria-pressed="false">
+<span class="no">3</span><span class="sy">Dp</span><span class="nm">DjaoDjin platform</span>
+<template><div class="card" data-cat="web-and-saas">
+<p class="cat">Web &amp; SaaS</p>
+<h3>DjaoDjin platform</h3>
+<p class="lede">Survey, analytics and billing features for an ESG reporting platform used by 45+ California power companies.</p>
+<p>Survey workflows, learning-progress tracking and analytics, with import and export between the platform and CSV, PowerPoint and Word files.</p>
+<p>On the billing side, multi-currency support, financial reporting and usage alerts for the Stripe-based subscription package. Also REST APIs and interfaces for account management and role-based access, and read tracking in the content package. The platform is built in the open across four repositories.</p>
+<p class="stack">Python · Django · Django REST Framework · Vue.js · Stripe</p>
+<p class="links"><a href="https://github.com/djaodjin/djaopsp" target="_blank" rel="noopener">djaopsp</a><a href="https://github.com/djaodjin/djaodjin-saas" target="_blank" rel="noopener">djaodjin-saas</a><a href="https://github.com/djaodjin/djaodjin-pages" target="_blank" rel="noopener">djaodjin-pages</a><a href="https://github.com/djaodjin/djaoapp" target="_blank" rel="noopener">djaoapp</a></p>
+
+</div></template>
+</button>
+<button type="button" class="el" id="outreach-crm" data-cat="web-and-saas" aria-pressed="false">
+<span class="no">4</span><span class="sy">Oc</span><span class="nm">Outreach CRM</span>
+<template><div class="card" data-cat="web-and-saas">
+<p class="cat">Web &amp; SaaS</p>
+<h3>Outreach CRM</h3>
+<p class="lede">Single-user CRM for cold email: it personalises, sends from Gmail, follows up in the same thread and tracks replies through to a deal.</p>
+<p>Leads arrive by hand, CSV import or a browser bookmarklet. Imports reject invalid addresses, domains with no MX record, duplicates and suppressed addresses, and list what was skipped.</p>
+<p>A worker wakes every 30 seconds and sends at most one email, only when every rule passes: a random 5 to 15 minute gap since the last send, a daily cap that starts at 25 and rises to 50, business hours on a weekday in the recipient’s own time zone, no US federal holidays, and nothing already sent to that company today.</p>
+<p>The inbox check reads Gmail over IMAP. A reply opens a deal, an unsubscribe suppresses the address and its domain permanently, and a bounce suppresses the address. If more than 3% of the last 50 sends bounce, sending pauses itself. Locally nothing is sent: the worker logs the recipient and subject and reads a fake mailbox.</p>
+<p class="stack">Python · Django · Gmail (SMTP, IMAP) · pytest</p>
+
+
+</div></template>
+</button>
+<button type="button" class="el" id="razerio" data-cat="web-and-saas" aria-pressed="false">
+<span class="no">5</span><span class="sy">Ra</span><span class="nm">RazerIO</span>
+<template><div class="card" data-cat="web-and-saas">
+<p class="cat">Web &amp; SaaS</p>
+<h3>RazerIO</h3>
+<p class="lede">Social network for professionals, with company pages, a job board, messaging and three separate feeds.</p>
+<p>Built entirely in Django, without a separate API layer. Sign-up runs through Google or GitHub. There are three feeds: friends, coworkers at the same company, and everyone in the same country.</p>
+<p>A public company’s page fills itself in from its stock ticker. Verified employees can post in the company feed, create job listings and leave anonymous reviews. The job board is cached to keep search fast, and a leaderboard ranks companies by a score built from financials and reviews.</p>
+<p>Also includes group threads of up to 50 members, project showcases and user-run newspapers with anonymous comments. An experiment that was never deployed.</p>
+<p class="stack">Python · Django · allauth · Yahoo Finance API · Bootstrap</p>
+<p class="links"><a href="https://github.com/Deep-Chill/RazerIO-Social-Network" target="_blank" rel="noopener">Source</a></p>
+
+</div></template>
+</button>
+<button type="button" class="el" id="41664" data-cat="web-and-saas" aria-pressed="false">
+<span class="no">6</span><span class="sy">41</span><span class="nm">41664</span>
+<template><div class="card" data-cat="web-and-saas">
+<p class="cat">Web &amp; SaaS</p>
+<h3>41664</h3>
+<p class="lede">Platform for booking paid video meetings with service providers.</p>
+<p>Separate interfaces for providers and customers, real-time booking synchronised with Google Calendar, and payment handling through Stripe, on top of profiles, settings and social sign-in. Development is paused.</p>
+<p class="stack">Python · Django · Django REST Framework · Vue 3 · Stripe API · Google Calendar API</p>
+
+
+</div></template>
+</button>
+<button type="button" class="el" id="cims-3pl" data-cat="web-and-saas" aria-pressed="false">
+<span class="no">7</span><span class="sy">C3</span><span class="nm">Cims 3PL website</span>
+<template><div class="card" data-cat="web-and-saas">
+<p class="cat">Web &amp; SaaS</p>
+<h3>Cims 3PL website</h3>
+<p class="lede">Website for a Houston fulfillment company. Organic traffic grew approximately 1,600% year over year.</p>
+<p>Built and maintained alongside a role in the warehouse itself, so the service pages on storage, packaging and shipping were written from the questions customers actually asked.</p>
+<p class="stack">WordPress · Elementor · SEO · Google Analytics · Search Console</p>
+<p class="links"><a href="https://cimsuppliers.com/" target="_blank" rel="noopener">Visit site</a></p>
+<div class="thumbs">
+<a href="img/cims-full.webp" target="_blank" rel="noopener"><img src="img/cims-full.webp" alt="Cims 3PL website: Full page" loading="lazy"><span>Full page</span></a>
+</div>
+</div></template>
+</button>
+<button type="button" class="el" id="esad-it-hub" data-cat="web-and-saas" aria-pressed="false">
+<span class="no">8</span><span class="sy">Ei</span><span class="nm">ESAD IT Hub</span>
+<template><div class="card" data-cat="web-and-saas">
+<p class="cat">Web &amp; SaaS</p>
+<h3>ESAD IT Hub</h3>
+<p class="lede">Arabic and English portal for employee IT services.</p>
+<p>One page for support requests, business applications, the phone book, room booking, templates and announcements. The Arabic version mirrors the layout for right-to-left reading. A second version is built to sit inside a SharePoint page.</p>
+<p class="stack">HTML · CSS · JavaScript · RTL · SharePoint</p>
+<p class="links"><a href="https://esad-services-group.github.io/IT_Hub_EN.html" target="_blank" rel="noopener">English</a><a href="https://esad-services-group.github.io/IT_Hub_AR.html" target="_blank" rel="noopener">Arabic</a></p>
+<div class="thumbs">
+<a href="img/IT_Hub_EN.webp" target="_blank" rel="noopener"><img src="img/IT_Hub_EN.webp" alt="ESAD IT Hub: English" loading="lazy"><span>English</span></a>
+<a href="img/IT_Hub_AR.webp" target="_blank" rel="noopener"><img src="img/IT_Hub_AR.webp" alt="ESAD IT Hub: Arabic" loading="lazy"><span>Arabic</span></a>
+<a href="img/esad-sharepoint.webp" target="_blank" rel="noopener"><img src="img/esad-sharepoint.webp" alt="ESAD IT Hub: SharePoint version" loading="lazy"><span>SharePoint version</span></a>
+</div>
+</div></template>
+</button>
+<button type="button" class="el" id="esad-community-programs" data-cat="web-and-saas" aria-pressed="false">
+<span class="no">9</span><span class="sy">Ec</span><span class="nm">ESAD community programs</span>
+<template><div class="card" data-cat="web-and-saas">
+<p class="cat">Web &amp; SaaS</p>
+<h3>ESAD community programs</h3>
+<p class="lede">English and Arabic page for ESAD’s social responsibility programs in Saudi Arabia.</p>
+<p>Brings the mission, the program videos and the partner organisations into one page.</p>
+<p class="stack">HTML · CSS · JavaScript · Responsive design</p>
+<p class="links"><a href="https://nbukhari1996.github.io/csr_index.html" target="_blank" rel="noopener">English</a><a href="https://nbukhari1996.github.io/csr_index_ar.html" target="_blank" rel="noopener">Arabic</a><a href="https://github.com/nbukhari1996/EsadCSR" target="_blank" rel="noopener">Source</a></p>
+<div class="thumbs">
+<a href="img/csr.webp" target="_blank" rel="noopener"><img src="img/csr.webp" alt="ESAD community programs: Page" loading="lazy"><span>Page</span></a>
+</div>
+</div></template>
+</button>
+<button type="button" class="el" id="stream-viewer" data-cat="web-and-saas" aria-pressed="false">
+<span class="no">10</span><span class="sy">Sv</span><span class="nm">Stream Viewer</span>
+<template><div class="card" data-cat="web-and-saas">
+<p class="cat">Web &amp; SaaS</p>
+<h3>Stream Viewer</h3>
+<p class="lede">Single-file stream player with its own live chat, read straight from Twitch IRC.</p>
+<p>One HTML file with no build step. It connects to chat over a WebSocket, parses the IRC messages itself and renders them beside the player, with an adjustable chat width, text size and light or dark theme.</p>
+<p class="stack">JavaScript · Twitch IRC · WebSockets · HTML · CSS</p>
+
+
+</div></template>
+</button>
+<button type="button" class="el" id="deepchill-software" data-cat="web-and-saas" aria-pressed="false">
+<span class="no">11</span><span class="sy">Ds</span><span class="nm">DeepChill Software</span>
+<template><div class="card" data-cat="web-and-saas">
+<p class="cat">Web &amp; SaaS</p>
+<h3>DeepChill Software</h3>
+<p class="lede">Software services site built as one expandable outline rather than pages.</p>
+<p>A text-first interface of collapsible sections with a dark mode and optional character counts per section, on a custom theme.</p>
+<p class="stack">WordPress · Custom theme · JavaScript · HTML · CSS</p>
+<p class="links"><a href="https://deep-chill.com/" target="_blank" rel="noopener">Visit site</a></p>
+<div class="thumbs">
+<a href="img/deep.webp" target="_blank" rel="noopener"><img src="img/deep.webp" alt="DeepChill Software: Services" loading="lazy"><span>Services</span></a>
+</div>
+</div></template>
+</button></div></div>
+<div class="period" data-cat="data-and-visualization"><h3>Data &amp; visualization</h3><div class="els"><button type="button" class="el" id="football-elo" data-cat="data-and-visualization" aria-pressed="false">
+<span class="no">12</span><span class="sy">If</span><span class="nm">International football ratings</span>
+<template><div class="card" data-cat="data-and-visualization">
+<p class="cat">Data &amp; visualization</p>
+<h3>International football ratings</h3>
+<p class="lede">Elo ratings for national teams, calculated from roughly 45,000 international matches going back to 1872.</p>
+<p>Every team starts level and both ratings move after each match by the gap between the expected and the actual result. Plotting the history of today’s top teams makes it possible to compare runs of form across eras.</p>
+<p class="stack">Python · Pandas · Plotly</p>
+<p class="links"><a href="https://github.com/Deep-Chill/Football-Teams-Elo-Visualization" target="_blank" rel="noopener">Source</a></p>
+<div class="thumbs">
+<a href="img/football.png" target="_blank" rel="noopener"><img src="img/football.png" alt="International football ratings: Elo history" loading="lazy"><span>Elo history</span></a>
+</div>
+</div></template>
+</button>
+<button type="button" class="el" id="twitch-chat-activity" data-cat="data-and-visualization" aria-pressed="false">
+<span class="no">13</span><span class="sy">Tc</span><span class="nm">Twitch chat activity</span>
+<template><div class="card" data-cat="data-and-visualization">
+<p class="cat">Data &amp; visualization</p>
+<h3>Twitch chat activity</h3>
+<p class="lede">Web app that turns the chat of a recorded stream into an interactive timeline of viewer activity.</p>
+<p>Given a recording’s URL, it downloads the chat history and plots messages over time with rolling averages over 15 seconds, one minute and five minutes, which separates a brief burst from a sustained rise.</p>
+<p>Very active chats could outrun the host’s 30-second request limit; that constraint is documented in the repository.</p>
+<p class="stack">Python · Flask · Pandas · Plotly · chat-downloader</p>
+<p class="links"><a href="https://github.com/Deep-Chill/Twitch-chat-activity-visualizer" target="_blank" rel="noopener">Source</a></p>
+<div class="thumbs">
+<a href="img/twitch.webp" target="_blank" rel="noopener"><img src="img/twitch.webp" alt="Twitch chat activity: Rolling averages" loading="lazy"><span>Rolling averages</span></a>
+</div>
+</div></template>
+</button>
+<button type="button" class="el" id="aoe2-player-improvement" data-cat="data-and-visualization" aria-pressed="false">
+<span class="no">14</span><span class="sy">Pi</span><span class="nm">Player improvement study</span>
+<template><div class="card" data-cat="data-and-visualization">
+<p class="cat">Data &amp; visualization</p>
+<h3>Player improvement study</h3>
+<p class="lede">Which of the top 200 Age of Empires II players improved most over two years.</p>
+<p>Starts from the top 10,000 ladder, removes alternate accounts from the top 200, treats returning players fairly, and ignores the first 100 matches of any account created inside the window.</p>
+<p>The average top-200 player gained 424 rating points between June 2020 and July 2022; the fastest climbers gained more than 800.</p>
+<p class="stack">Python · Pandas · AoE2.net API</p>
+<p class="links"><a href="https://github.com/Deep-Chill/Fastest-improving-top-200-Age-of-Empires-2-players" target="_blank" rel="noopener">Source</a></p>
+<div class="thumbs">
+<a href="img/aoe2-1.webp" target="_blank" rel="noopener"><img src="img/aoe2-1.webp" alt="Player improvement study: Results" loading="lazy"><span>Results</span></a>
+</div>
+</div></template>
+</button>
+<button type="button" class="el" id="nba-player-ratings" data-cat="data-and-visualization" aria-pressed="false">
+<span class="no">15</span><span class="sy">Np</span><span class="nm">NBA player ratings</span>
+<template><div class="card" data-cat="data-and-visualization">
+<p class="cat">Data &amp; visualization</p>
+<h3>NBA player ratings</h3>
+<p class="lede">Attempt at an Elo-style rating for individual players, from every NBA game since 2014.</p>
+<p>Player efficiency rating, win shares, value over replacement and box plus/minus were studied first; the final method was a custom one built on those.</p>
+<p>It accounts for how a team performs with and without a player, and for usage rate, since more time on the ball inflates raw totals. Building ratings from player-tracking data was explored and dropped as too time-intensive.</p>
+<p class="stack">Python · Pandas · Plotly · Matplotlib</p>
+
+
+</div></template>
+</button></div></div>
+<div class="period" data-cat="ai-and-ml"><h3>AI &amp; ML</h3><div class="els"><button type="button" class="el" id="gpu-neural-network" data-cat="ai-and-ml" aria-pressed="false">
+<span class="no">16</span><span class="sy">Gn</span><span class="nm">GPU neural network prototype</span>
+<template><div class="card" data-cat="ai-and-ml">
+<p class="cat">AI &amp; ML</p>
+<h3>GPU neural network prototype</h3>
+<p class="lede">Experimental network laid out as a 64 × 64 × 32 grid of weights, updated on the GPU through OpenCL.</p>
+<p>131,072 signed integer weights, with 256 input and 256 output positions at the centre of the grid. Layers are given different timescales, so deeper layers update at longer intervals than shallow ones. A research prototype rather than a finished model.</p>
+<p class="stack">Python · OpenCL · PyOpenCL · NumPy</p>
+
+
+</div></template>
+</button>
+<button type="button" class="el" id="neural-network-library" data-cat="ai-and-ml" aria-pressed="false">
+<span class="no">17</span><span class="sy">Nn</span><span class="nm">Neural network library</span>
+<template><div class="card" data-cat="ai-and-ml">
+<p class="cat">AI &amp; ML</p>
+<h3>Neural network library</h3>
+<p class="lede">Small deep-learning library written from scratch for experimentation.</p>
+<p>Tensors, fully connected and activation layers, and loss functions, tied together by a training loop. Written to understand backpropagation by implementing it.</p>
+<p class="stack">Python · NumPy</p>
+<p class="links"><a href="https://github.com/Deep-Chill/DL-Library" target="_blank" rel="noopener">Source</a></p>
+
+</div></template>
+</button>
+<button type="button" class="el" id="news-article-analyzer" data-cat="ai-and-ml" aria-pressed="false">
+<span class="no">18</span><span class="sy">Na</span><span class="nm">News article analyzer</span>
+<template><div class="card" data-cat="ai-and-ml">
+<p class="cat">AI &amp; ML</p>
+<h3>News article analyzer</h3>
+<p class="lede">Reading tool that separates what a news article states from what it argues.</p>
+<p>Extracts the article text, then uses a language model to pull out the factual statements, give historical context, list claims and counterclaims, and point to primary sources for further reading.</p>
+<p class="stack">Python · Django · Vue 3 · OpenAI API</p>
+
+
+</div></template>
+</button></div></div>
+<div class="period" data-cat="automation-and-cli"><h3>Automation &amp; CLI</h3><div class="els"><button type="button" class="el" id="document-archive-crawler" data-cat="automation-and-cli" aria-pressed="false">
+<span class="no">19</span><span class="sy">Da</span><span class="nm">Document archive crawler</span>
+<template><div class="card" data-cat="automation-and-cli">
+<p class="cat">Automation &amp; CLI</p>
+<h3>Document archive crawler</h3>
+<p class="lede">Command-line crawler that walks nested document libraries and produces an auditable inventory.</p>
+<p>For each file it records the source, folder path, size, posting date, crawl time and a SHA-256 digest of the contents. Files inside zip archives keep a reference to their parent.</p>
+<p>A meeting date is parsed out of file names and paths in five formats and kept separately from the posting date, because the two often differ. Requests are throttled, and a cutoff date limits how far back a run goes.</p>
+<p class="stack">Python · Requests · BeautifulSoup · CSV · SHA-256</p>
+
+
+</div></template>
+</button>
+<button type="button" class="el" id="shopify-contact-assistant" data-cat="automation-and-cli" aria-pressed="false">
+<span class="no">20</span><span class="sy">Sh</span><span class="nm">Shopify contact assistant</span>
+<template><div class="card" data-cat="automation-and-cli">
+<p class="cat">Automation &amp; CLI</p>
+<h3>Shopify contact assistant</h3>
+<p class="lede">Two-stage automation that collects Shopify store addresses, then opens and fills each store’s contact form.</p>
+<p>The first script gathers store URLs into a CSV. The second visits each store, finds its contact page and fills the form. When a CAPTCHA or an error needs a person, it plays a sound and waits; the operator reviews and submits.</p>
+<p class="stack">Python · Selenium · BeautifulSoup · Tkinter · CSV</p>
+<p class="links"><a href="https://github.com/Deep-Chill/Shopify-Store-Contact-Automator" target="_blank" rel="noopener">Source</a></p>
+
+</div></template>
+</button>
+<button type="button" class="el" id="game-request-automation" data-cat="automation-and-cli" aria-pressed="false">
+<span class="no">21</span><span class="sy">Gr</span><span class="nm">Game request automation</span>
+<template><div class="card" data-cat="automation-and-cli">
+<p class="cat">Automation &amp; CLI</p>
+<h3>Game request automation</h3>
+<p class="lede">Service that carried out in-game actions for allied players in eRepublik, on request and after payment.</p>
+<p>Players submitted requests through a form. A worker on AWS verified who was asking and that the in-game payment had arrived, then carried out the action at once.</p>
+<p>The game’s API was too limited for this, so the worker drove a browser session instead.</p>
+<p class="stack">Python · AWS · Selenium · BeautifulSoup · Google Forms · Google Sheets</p>
+
+
+</div></template>
+</button>
+<button type="button" class="el" id="django-starter-kit" data-cat="automation-and-cli" aria-pressed="false">
+<span class="no">22</span><span class="sy">Dj</span><span class="nm">Django Starter Kit</span>
+<template><div class="card" data-cat="automation-and-cli">
+<p class="cat">Automation &amp; CLI</p>
+<h3>Django Starter Kit</h3>
+<p class="lede">Project template with accounts, social sign-in and an API already in place.</p>
+<p>A profile is created for each new user by a signal. Password changes, email management and connected social accounts are wired up, and allauth’s forms are styled. A management command renames the whole project in one step.</p>
+<p class="stack">Django · Django REST Framework · allauth · Google OAuth · Bootstrap</p>
+<p class="links"><a href="https://github.com/Deep-Chill/DjangoStarterKit" target="_blank" rel="noopener">Source</a></p>
+
+</div></template>
+</button></div></div>
+<div class="period" data-cat="games-and-3d"><h3>Games &amp; 3D</h3><div class="els"><button type="button" class="el" id="statecraft" data-cat="games-and-3d" aria-pressed="false">
+<span class="no">23</span><span class="sy">St</span><span class="nm">StateCraft</span>
+<template><div class="card" data-cat="games-and-3d">
+<p class="cat">Games &amp; 3D</p>
+<h3>StateCraft</h3>
+<p class="lede">Political and economic simulation game on a double-entry ledger, with elections, courts, banking, freight and a PostGIS world map.</p>
+<p>Players run businesses, work shifts, trade goods, own and lease land, pass laws and elect governments. Every balance change goes through one posting function that checks entries balance per asset, locks accounts in a fixed order and saves the transaction, entries and balances together. Goods are assets on the same ledger, and a tax is extra legs of its payment’s own transaction.</p>
+<p>A single list orders every lock in the game, and a recorder in the test suite fails any code path that breaks it. 2,930 tests run in parallel on PostgreSQL, because SQLite ignores row locks. A load test took the ledger past 100 million rows, a 38 GB database.</p>
+<p>Built so far: production chains and resource extraction, land and construction, markets, licensed banking and currency exchange, freight over player-built roads, taxes set by law at three levels of government, elections, legislatures, courts, parties, treaties, newspapers, advertising, a wiki, messaging, moderation and a staff portal.</p>
+<p>The map studies show the direction for the map: political, property and trade views from world scale down to a single plot.</p>
+<p class="stack">Python · Django 6 · PostgreSQL 17 · PostGIS · HTMX · Bootstrap · MapLibre GL JS · ECharts · Three.js · pytest</p>
+
+<div class="thumbs">
+<a href="img/sc-game.webp" target="_blank" rel="noopener"><img src="img/sc-game.webp" alt="StateCraft: Game home" loading="lazy"><span>Game home</span></a>
+<a href="img/sc-country.webp" target="_blank" rel="noopener"><img src="img/sc-country.webp" alt="StateCraft: Country page" loading="lazy"><span>Country page</span></a>
+<a href="img/sc-political.webp" target="_blank" rel="noopener"><img src="img/sc-political.webp" alt="StateCraft: Map study: political" loading="lazy"><span>Map study: political</span></a>
+<a href="img/Network.jpg" target="_blank" rel="noopener"><img src="img/Network.jpg" alt="StateCraft: Map study: trade" loading="lazy"><span>Map study: trade</span></a>
+<a href="img/City.jpg" target="_blank" rel="noopener"><img src="img/City.jpg" alt="StateCraft: Map study: city" loading="lazy"><span>Map study: city</span></a>
+<a href="img/Model.jpg" target="_blank" rel="noopener"><img src="img/Model.jpg" alt="StateCraft: Map study: district" loading="lazy"><span>Map study: district</span></a>
+<a href="img/mine.jpg" target="_blank" rel="noopener"><img src="img/mine.jpg" alt="StateCraft: Map study: mine" loading="lazy"><span>Map study: mine</span></a>
+<a href="img/sc-registry.webp" target="_blank" rel="noopener"><img src="img/sc-registry.webp" alt="StateCraft: Map study: registry" loading="lazy"><span>Map study: registry</span></a>
+<a href="img/sc-buildings.webp" target="_blank" rel="noopener"><img src="img/sc-buildings.webp" alt="StateCraft: Building set" loading="lazy"><span>Building set</span></a>
+</div>
+</div></template>
+</button></div></div>
+<div class="period" data-cat="design-and-consulting"><h3>Design &amp; consulting</h3><div class="els"><button type="button" class="el" id="esad-mobile-qa" data-cat="design-and-consulting" aria-pressed="false">
+<span class="no">24</span><span class="sy">Es</span><span class="nm">ESAD mobile app QA</span>
+<template><div class="card" data-cat="design-and-consulting">
+<p class="cat">Design &amp; consulting</p>
+<h3>ESAD mobile app QA</h3>
+<p class="lede">Pre-launch QA on two ESAD mobile apps: more than 85 defects logged and ranked by severity, with a screen-by-screen UX review of the consumer app.</p>
+<p>Every finding is tagged by severity; 16 were high-priority and one was critical. The review of the consumer app, Hader Pro, runs from onboarding and guest browsing through sign-up, address selection and checkout, and was followed by new interface designs.</p>
+<p>It also checked the data the sign-up form collects against Google Play’s user-data policy and Saudi Arabia’s data-protection law.</p>
+<p class="stack">Quality assurance · Android · Mobile UI/UX · Figma</p>
+
+
+</div></template>
+</button></div></div>
+</div>
+<div id="reading" aria-live="polite"></div>
+<p class="trace"><b>Smaller projects.</b> TheCryptoWiki · Chess improvement analysis · Strategy game openings · Gemini file CLI · Discord chatbot · Facial feature model · Machine-learning algorithms from scratch · Kick chat extension · Code analysis extension · Currency monitoring bot · Pallet calculator · Freebieflow · Livestream channel concept</p>
+<p class="note">Source code on GitHub: <a href="https://github.com/nbukhari1996-personal" target="_blank" rel="noopener">nbukhari1996-personal</a> (current), <a href="https://github.com/nbukhari1996" target="_blank" rel="noopener">nbukhari1996</a> (earlier work), <a href="https://github.com/Esad-Services-Group" target="_blank" rel="noopener">Esad-Services-Group</a> (ESAD demos), <a href="https://github.com/Deep-Chill" target="_blank" rel="noopener">Deep-Chill</a> (older projects).</p>
+</section>
+
+<section id="methods">
+<h2><span class="sn">5</span>Methods and tools</h2>
+<div class="tools">
+<div><h3>Languages</h3><ul><li>Python</li><li>JavaScript</li><li>C</li><li>Dart</li><li>SQL</li><li>X++</li></ul></div>
+<div><h3>Web &amp; APIs</h3><ul><li>Django</li><li>Django REST Framework</li><li>Flask</li><li>HTMX</li><li>Vue</li><li>Bootstrap</li><li>HTML</li><li>CSS</li><li>allauth</li><li>Firebase</li></ul></div>
+<div><h3>Data &amp; maps</h3><ul><li>PostgreSQL</li><li>PostGIS</li><li>GeoDjango</li><li>MapLibre GL JS</li><li>Three.js</li><li>Pandas</li><li>Plotly</li><li>Matplotlib</li><li>ECharts</li></ul></div>
+<div><h3>Scientific computing</h3><ul><li>NumPy</li><li>SciPy</li><li>SymPy</li><li>Pint</li><li>scikit-learn</li><li>OpenCL</li><li>PyOpenCL</li><li>KaTeX</li><li>MathLive</li></ul></div>
+<div><h3>Automation &amp; testing</h3><ul><li>Selenium</li><li>BeautifulSoup</li><li>Requests</li><li>Playwright</li><li>pytest</li><li>GitHub Actions</li></ul></div>
+<div><h3>Platforms &amp; integrations</h3><ul><li>Stripe</li><li>Google Calendar</li><li>Gmail</li><li>OpenAI</li><li>Gemini</li><li>AWS</li><li>Railway</li><li>Dynamics 365 F&amp;O</li><li>SharePoint</li></ul></div>
+<div><h3>Mobile, design &amp; publishing</h3><ul><li>Flutter</li><li>Figma</li><li>WordPress</li><li>Elementor</li><li>MediaWiki</li><li>Google Analytics</li><li>Search Console</li></ul></div>
+</div>
+<h3 class="plain">Education</h3>
+<figure class="tbl wide">
+<table>
+<tbody>
+<tr><th>Houston Community College</th><td>Associate of Science, Physics</td><td>2017</td></tr>
+<tr><th>Northern Illinois University</th><td>Coursework towards B.S. Physics</td><td>2017 – 2019</td></tr>
+</tbody>
+</table>
+</figure>
+</section>
+
+<section id="contact">
+<h2><span class="sn">6</span>Contact</h2>
+<p class="links"><a href="mailto:nbukhari1996@gmail.com">nbukhari1996@gmail.com</a><a href="https://github.com/nbukhari1996-personal" target="_blank" rel="noopener">GitHub</a><a href="Noman-Shah-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></p>
+</section>
+</main>
+</div>
+<div id="theme-mono">
+<nav class="contents" aria-label="Contents">
+<p>Contents</p>
+<ol>
+<li><a href="#m-scope">Scope</a></li>
+<li><a href="#m-appointments">Appointments</a></li>
+<li><a href="#m-systems">Systems</a><ol><li><a href="#m-statecraft">StateCraft</a></li><li><a href="#m-science-toolkit">Science Toolkit</a></li><li><a href="#m-esad-management-systems">ESAD management systems</a></li><li><a href="#m-djaodjin-survey-platform">DjaoDjin platform</a></li></ol></li>
+<li><a href="#m-catalogue">Catalogue</a></li>
+<li><a href="#m-methods">Methods</a></li>
+<li><a href="#m-correspondence">Correspondence</a></li>
+</ol>
+</nav>
+<div class="sheet">
+<header class="running"><span>Noman Shah</span><span>Selected work, 2012–2026</span><span>Dammam, Saudi Arabia</span></header>
+<main>
+<header class="title">
+<h1>Web development at the core. Data, automation, machine learning and scientific software around it.</h1>
+<p class="author">Noman Shah</p>
+<p class="affil">Software developer, Dammam, Saudi Arabia · <a href="mailto:nbukhari1996@gmail.com">nbukhari1996@gmail.com</a><a href="https://github.com/nbukhari1996-personal" target="_blank" rel="noopener">GitHub</a><a href="Noman-Shah-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></p>
+<div class="abstract">
+<p><b>Abstract.</b> Since 2012: SaaS platforms, internal business systems, a simulation game, wikis and social networks on the web side. Beyond it, crawlers, command-line tools, browser extensions, GPU experiments, rating models and a calculator that prints every step of its working. Mostly Python and Django, with training in physics.</p>
+<p class="keys"><b>Keywords.</b> Python · Django · PostgreSQL · JavaScript · REST APIs · data analysis · automation · scientific computing</p>
+</div>
+</header>
+
+<figure class="fig wide panels" id="m-figure-1">
+<div>
+<a href="#m-statecraft"><img src="img/sc-game.webp" alt="StateCraft" loading="lazy"><span class="pl">a</span><span class="nm">StateCraft</span></a>
+<a href="#m-science-toolkit"><img src="img/science.webp" alt="Science Toolkit" loading="lazy"><span class="pl">b</span><span class="nm">Science Toolkit</span></a>
+<a href="#m-esad-management-systems"><img src="img/approvals.webp" alt="ESAD management systems" loading="lazy"><span class="pl">c</span><span class="nm">ESAD management systems</span></a>
+<a href="#m-djaodjin-survey-platform"><span class="nopic"><b>45+</b><span>power companies on the platform</span></span><span class="pl">d</span><span class="nm">DjaoDjin platform</span></a>
+</div>
+<figcaption><b></b>The four systems described in Section 3. <b class="pl">(a)</b> StateCraft: A browser-based political and economic simulation in which every unit of money and every good sits on one double-entry ledger. <b class="pl">(b)</b> Science Toolkit: A web calculator for science and maths that shows its working: exact answers, the formula used, step-by-step solutions and plots. <b class="pl">(c)</b> ESAD management systems: Four internal systems for assets, projects, documents and contracts, built around one shared approval workflow. <b class="pl">(d)</b> DjaoDjin platform: Survey, analytics and billing features for an ESG reporting platform used by 45+ California power companies.</figcaption>
+</figure>
+
+<section id="m-scope">
+<h2><span>1</span>Scope</h2>
+<p>The work falls into six areas. Web applications are the largest of them and the base for most of the others.</p>
+<table class="tab wide">
+<caption><b></b>Areas of work, with representative projects.</caption>
+<thead><tr><th>Area</th><th>What it covers</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><th>Web applications and SaaS</th><td>Django back ends, REST APIs, server-rendered and Vue front ends, sign-in, payments and deployment, from the data model to the page.</td><td class="ex"><a href="#m-statecraft">StateCraft</a><a href="#m-djaodjin-survey-platform">DjaoDjin platform</a><a href="#m-razerio">RazerIO</a><a href="#m-41664">41664</a></td></tr>
+<tr><th>Systems where the numbers must add up</th><td>Double-entry ledgers, billing and tax logic, kept correct under concurrent use with database locking and tested on PostgreSQL.</td><td class="ex"><a href="#m-statecraft">StateCraft</a><a href="#m-djaodjin-survey-platform">DjaoDjin platform</a></td></tr>
+<tr><th>Internal tools for organisations</th><td>Approval workflows, document control, asset and project tracking, CRM and warehouse tooling, designed around how the work is actually done.</td><td class="ex"><a href="#m-esad-management-systems">ESAD management systems</a><a href="#m-outreach-crm">Outreach CRM</a></td></tr>
+<tr><th>Scientific and data software</th><td>Symbolic maths, units and constants, rating models and visualisation, drawing on a physics background.</td><td class="ex"><a href="#m-science-toolkit">Science Toolkit</a><a href="#m-football-elo">International football ratings</a><a href="#m-gpu-neural-network">GPU neural network prototype</a></td></tr>
+<tr><th>Automation and data collection</th><td>Crawlers with auditable output, browser automation that knows when to hand over to a person, and command-line tools.</td><td class="ex"><a href="#m-document-archive-crawler">Document archive crawler</a><a href="#m-shopify-contact-assistant">Shopify contact assistant</a><a href="#m-game-request-automation">Game request automation</a></td></tr>
+<tr><th>Design, QA and delivery</th><td>Interface design, Arabic and English front ends, QA and search optimisation alongside the backend work.</td><td class="ex"><a href="#m-esad-it-hub">ESAD IT Hub</a><a href="#m-esad-mobile-qa">ESAD mobile app QA</a><a href="#m-cims-3pl">Cims 3PL website</a></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="m-appointments">
+<h2><span>2</span>Appointments</h2>
+<article class="post">
+<aside class="note"><p><b>Application Developer</b><br>Apr 2026 – Nov 2026<br>Dhahran, Saudi Arabia</p></aside>
+<h3 class="plain">ESAD Services Group</h3>
+<ul><li>Designed and led early development of four in-house management systems (assets, projects, documents, contracts) on a shared workflow and approval engine, planned for 250 users, replacing paper forms, Excel tracking and email approvals.</li><li>Built the company IT portal in Arabic and English; contributed to the corporate website and SharePoint intranet.</li><li>Trained in Dynamics 365 Finance &amp; Operations and wrote X++ customisations during the company-wide rollout.</li><li>Audited the UI/UX of the consumer app Hader Pro and produced new interface designs.</li><li>Ran pre-launch QA on two mobile apps: 85+ severity-ranked defects logged, 16 high-priority and one critical.</li></ul>
+</article>
+<article class="post">
+<aside class="note"><p><b>Software Developer</b><br>Aug 2023 – May 2024<br>San Francisco, CA</p></aside>
+<h3 class="plain">DjaoDjin</h3>
+<ul><li>Shipped core features for an ESG survey and analytics SaaS used by 45+ California power companies, with contributions to three open-source packages.</li><li>Survey workflows, learning-progress tracking and analytics.</li><li>REST APIs and UI for account management, role-based access, and data import/export (CSV, PPTX, DOCX).</li><li>Extended Stripe-based billing with multi-currency support, financial reporting and usage alerts.</li></ul>
+</article>
+<article class="post">
+<aside class="note"><p><b>Operations &amp; Technology</b><br>2021 – 2023, 2024 – 2025<br>Houston, TX</p></aside>
+<h3 class="plain">Cims 3PL</h3>
+<ul><li>Introduced barcode scanning and in-house inventory tools in the warehouse.</li><li>Built and maintained the company website; organic traffic grew approximately 1,600% year over year through SEO.</li><li>Worked across logistics operations, customer communication and acquisition, procurement and vendor coordination.</li></ul>
+</article>
+</section>
+
+<section id="m-systems">
+<h2><span>3</span>Systems</h2>
+<section class="sys" id="m-statecraft">
+<h3><span>3.1</span>StateCraft</h3>
+<aside class="note">
+<dl><div><dt>2,930</dt><dd>automated tests, run in parallel on PostgreSQL</dd></div><div><dt>100M+</dt><dd>ledger rows in a load test, a 38 GB database</dd></div><div><dt>171</dt><dd>data models across 32 Django apps</dd></div><div><dt>50</dt><dd>feature areas built, from banking to treaties</dd></div><div><dt>51</dt><dd>countries, with 491 regions and 534 cities</dd></div></dl>
+<p class="built">Python · Django 6 · PostgreSQL 17 · PostGIS · HTMX · Bootstrap · MapLibre GL JS · ECharts · Three.js · pytest</p>
+
+</aside>
+<p class="lede">A browser-based political and economic simulation in which every unit of money and every good sits on one double-entry ledger.</p>
+<p>Players run businesses, work shifts, trade goods, own and lease land, pass laws and elect governments. A single sale can move inventory, pay the seller and split tax between a city, a region and a country, so the accounting has to be exact and has to stay exact under concurrent play.</p>
+<p>The server decides everything, every meaningful action is logged for review, and game numbers are tunable without a deploy.</p>
+<div class="eqn"><p class="eq"><span class="big">∑</span><sub>i</sub> Δ<i>b</i><sub>i</sub> = 0</p><p class="gloss">Conservation: the changes Δ<i>b</i><sub>i</sub> one transaction makes to account balances sum to zero for every asset. The database refuses a posting that does not.</p></div>
+<figure class="fig wide">
+<a class="frame" href="img/sc-game.webp" target="_blank" rel="noopener"><img src="img/sc-game.webp" alt="StateCraft: Game home" loading="lazy"></a>
+<figcaption><b></b><span class="cap">StateCraft: Game home.</span> <span class="views">Other views: <button type="button" data-src="img/sc-game.webp" data-name="StateCraft: Game home." aria-pressed="true">Game home</button><button type="button" data-src="img/sc-country.webp" data-name="StateCraft: Country page." aria-pressed="false">Country page</button><button type="button" data-src="img/sc-political.webp" data-name="StateCraft: Map study: political." aria-pressed="false">Map study: political</button><button type="button" data-src="img/Network.jpg" data-name="StateCraft: Map study: trade." aria-pressed="false">Map study: trade</button><button type="button" data-src="img/Model.jpg" data-name="StateCraft: Map study: district." aria-pressed="false">Map study: district</button><button type="button" data-src="img/sc-registry.webp" data-name="StateCraft: Map study: registry." aria-pressed="false">Map study: registry</button><button type="button" data-src="img/sc-buildings.webp" data-name="StateCraft: Building set." aria-pressed="false">Building set</button></span></figcaption>
+</figure>
+<figure class="tbl">
+<table>
+<thead><tr><th>Account</th><th class="num">Currency</th><th class="num">Bread</th></tr></thead>
+<tbody>
+<tr><td>Buyer</td><td class="num">−110.00</td><td class="num">+10</td></tr>
+<tr><td>Seller</td><td class="num">+100.00</td><td class="num">−10</td></tr>
+<tr><td>City treasury</td><td class="num">+5.00</td><td class="num"></td></tr>
+<tr><td>Region treasury</td><td class="num">+3.00</td><td class="num"></td></tr>
+<tr><td>Country treasury</td><td class="num">+2.00</td><td class="num"></td></tr>
+</tbody>
+<tfoot><tr><td>Sum</td><td class="num">0.00</td><td class="num">0</td></tr></tfoot>
+</table>
+<figcaption>One market sale as a single transaction, with illustrative figures. Money and goods move together, and the sales tax is three more legs of the same posting rather than a second one.</figcaption>
+</figure>
+<p class="runin"><b>Ledger.</b> Every balance change goes through one posting function. It checks that entries balance per asset, locks accounts in a fixed order, refuses overdrafts, and saves the transaction, entries and balances together. Goods are assets on the same ledger. A tax is extra legs of the payment’s own transaction, never a second posting, and money can be created in only four places.</p>
+<p class="runin"><b>Concurrency.</b> One list names every kind of row the game locks and the order they may be taken in. A recorder runs in every test and fails any code path that breaks the order. Web requests get a 5-second lock wait and a 30-second statement limit; a request that hits one is rolled back and told to retry.</p>
+<p class="runin"><b>Production and trade.</b> Blueprints turn inputs into goods over worked shifts, from extracting hidden resource deposits to finished products. Licensed carriers quote freight over the player-built road network, with import, export and transit taxes and embargoes along the route.</p>
+<p class="runin"><b>Government and law.</b> Elections with candidacy, signatures, secret ballots and runoffs. Legislatures pass laws, tax rates and subsidies at national, regional and city level. Courts, licences, political parties and treaties between countries are all in play.</p>
+<p class="runin"><b>Finance.</b> Banks take deposits and make loans against a rate cap and a reserve check. Licensed exchanges trade currencies. Sales, income, lease, land-transfer and trade taxes are set by law at each level of government.</p>
+<p class="runin"><b>Statistics.</b> An hourly job reads the ledger into figure tables at four grains (hour, day, week, month), so no page ever queries the ledger for a chart. Chart options are built on the server and drawn by ECharts.</p>
+<p class="runin"><b>World and map.</b> A PostGIS world built from Natural Earth, with city populations cross-checked against Wikidata on import. Land is a grid of cells that can be bought, leased and built on, shown on a MapLibre map with property, resource and road layers.</p>
+<p class="runin"><b>Operations.</b> A staff portal with roles, an action log, moderation queues and support tickets. A job worker retries each failed item and surfaces it to staff. A full ledger check can be run at any time without touching game state.</p>
+</section>
+<section class="sys" id="m-science-toolkit">
+<h3><span>3.2</span>Science Toolkit</h3>
+<aside class="note">
+<dl><div><dt>5 s</dt><dd>hard limit on every computation</dd></div><div><dt>~100</dt><dd>inputs in the engine benchmark</dd></div><div><dt>2022</dt><dd>CODATA constants, with uncertainties</dd></div></dl>
+<p class="built">Python · Django · HTMX · SymPy · NumPy · SciPy · Pint · KaTeX · MathLive · Plotly · pytest · Playwright</p>
+<p class="out"><a href="https://science-toolkit-production.up.railway.app/" target="_blank" rel="noopener">Open the calculator</a><a href="https://github.com/nbukhari1996-personal/science-toolkit" target="_blank" rel="noopener">Source</a></p>
+</aside>
+<p class="lede">A web calculator for science and maths that shows its working: exact answers, the formula used, step-by-step solutions and plots.</p>
+<p>One input box takes “5 ft to m”, “speed of light” or “derivative of sin(x)^2” and routes it to the right tool. The maths engine solves, simplifies, factors, differentiates, integrates and takes limits and sums with SymPy, with worked steps for derivatives and integrals.</p>
+<p>Every computation runs in a separate process with a five-second limit, so a hard input cannot tie up the server. Unit tests, Playwright browser tests in CI, and a benchmark of roughly 100 inputs, including deliberately expensive ones, cover the engine and the interface.</p>
+<div class="eqn"><p class="eq"><span class="frac"><span>d</span><span>d<i>x</i></span></span> sin<sup>2</sup><i>x</i> = 2 sin <i>x</i> cos <i>x</i> = sin 2<i>x</i></p><p class="gloss">The worked example: the engine names the chain rule, applies it and simplifies.</p></div>
+<figure class="fig wide">
+<a class="frame" href="img/science.webp" target="_blank" rel="noopener"><img src="img/science.webp" alt="Science Toolkit: Home" loading="lazy"></a>
+<figcaption><b></b><span class="cap">Science Toolkit: Home.</span> <span class="views">Other views: <button type="button" data-src="img/science.webp" data-name="Science Toolkit: Home." aria-pressed="true">Home</button><button type="button" data-src="img/math.webp" data-name="Science Toolkit: Worked derivative." aria-pressed="false">Worked derivative</button><button type="button" data-src="img/science-constants.webp" data-name="Science Toolkit: Physical constants." aria-pressed="false">Physical constants</button></span></figcaption>
+</figure>
+<figure class="plot">
+<svg viewBox="0 0 640 250" role="img" aria-label="Plot of sine squared x and its derivative sine 2x from 0 to 2 pi">
+<g class="axis">
+<line x1="46" y1="116" x2="548" y2="116"/><line x1="46" y1="16" x2="46" y2="216"/>
+<line x1="46" y1="112" x2="46" y2="120"/><text x="46" y="240" text-anchor="middle">0</text><line x1="171.5" y1="112" x2="171.5" y2="120"/><text x="171.5" y="240" text-anchor="middle">π/2</text><line x1="297" y1="112" x2="297" y2="120"/><text x="297" y="240" text-anchor="middle">π</text><line x1="422.5" y1="112" x2="422.5" y2="120"/><text x="422.5" y="240" text-anchor="middle">3π/2</text><line x1="548" y1="112" x2="548" y2="120"/><text x="548" y="240" text-anchor="middle">2π</text>
+<line x1="42" y1="202.95652173913044" x2="46" y2="202.95652173913044"/><text x="37" y="206.95652173913044" text-anchor="end">−1</text><line x1="42" y1="116" x2="46" y2="116"/><text x="37" y="120" text-anchor="end">0</text><line x1="42" y1="29.04347826086956" x2="46" y2="29.04347826086956"/><text x="37" y="33.04347826086956" text-anchor="end">1</text>
+<text x="558" y="240" class="it">x</text>
+</g>
+<path class="f" d="M46.0 116.0L48.1 115.9L50.2 115.8L52.3 115.5L54.4 115.0L56.5 114.5L58.5 113.9L60.6 113.1L62.7 112.2L64.8 111.3L66.9 110.2L69.0 109.0L71.1 107.7L73.2 106.3L75.3 104.8L77.4 103.3L79.5 101.6L81.6 99.9L83.7 98.1L85.7 96.2L87.8 94.3L89.9 92.3L92.0 90.2L94.1 88.1L96.2 86.0L98.3 83.8L100.4 81.6L102.5 79.3L104.6 77.1L106.7 74.8L108.8 72.5L110.8 70.2L112.9 68.0L115.0 65.7L117.1 63.5L119.2 61.3L121.3 59.1L123.4 56.9L125.5 54.8L127.6 52.8L129.7 50.8L131.8 48.8L133.8 47.0L135.9 45.2L138.0 43.4L140.1 41.8L142.2 40.2L144.3 38.7L146.4 37.3L148.5 36.1L150.6 34.9L152.7 33.8L154.8 32.8L156.9 31.9L158.9 31.2L161.0 30.5L163.1 30.0L165.2 29.6L167.3 29.3L169.4 29.1L171.5 29.0L173.6 29.1L175.7 29.3L177.8 29.6L179.9 30.0L182.0 30.5L184.1 31.2L186.1 31.9L188.2 32.8L190.3 33.8L192.4 34.9L194.5 36.1L196.6 37.3L198.7 38.7L200.8 40.2L202.9 41.8L205.0 43.4L207.1 45.2L209.2 47.0L211.2 48.8L213.3 50.8L215.4 52.8L217.5 54.8L219.6 56.9L221.7 59.1L223.8 61.3L225.9 63.5L228.0 65.7L230.1 68.0L232.2 70.2L234.3 72.5L236.3 74.8L238.4 77.1L240.5 79.3L242.6 81.6L244.7 83.8L246.8 86.0L248.9 88.1L251.0 90.2L253.1 92.3L255.2 94.3L257.3 96.2L259.4 98.1L261.4 99.9L263.5 101.6L265.6 103.3L267.7 104.8L269.8 106.3L271.9 107.7L274.0 109.0L276.1 110.2L278.2 111.3L280.3 112.2L282.4 113.1L284.4 113.9L286.5 114.5L288.6 115.0L290.7 115.5L292.8 115.8L294.9 115.9L297.0 116.0L299.1 115.9L301.2 115.8L303.3 115.5L305.4 115.0L307.5 114.5L309.6 113.9L311.6 113.1L313.7 112.2L315.8 111.3L317.9 110.2L320.0 109.0L322.1 107.7L324.2 106.3L326.3 104.8L328.4 103.3L330.5 101.6L332.6 99.9L334.6 98.1L336.7 96.2L338.8 94.3L340.9 92.3L343.0 90.2L345.1 88.1L347.2 86.0L349.3 83.8L351.4 81.6L353.5 79.3L355.6 77.1L357.7 74.8L359.8 72.5L361.8 70.2L363.9 68.0L366.0 65.7L368.1 63.5L370.2 61.3L372.3 59.1L374.4 56.9L376.5 54.8L378.6 52.8L380.7 50.8L382.8 48.8L384.9 47.0L386.9 45.2L389.0 43.4L391.1 41.8L393.2 40.2L395.3 38.7L397.4 37.3L399.5 36.1L401.6 34.9L403.7 33.8L405.8 32.8L407.9 31.9L409.9 31.2L412.0 30.5L414.1 30.0L416.2 29.6L418.3 29.3L420.4 29.1L422.5 29.0L424.6 29.1L426.7 29.3L428.8 29.6L430.9 30.0L433.0 30.5L435.1 31.2L437.1 31.9L439.2 32.8L441.3 33.8L443.4 34.9L445.5 36.1L447.6 37.3L449.7 38.7L451.8 40.2L453.9 41.8L456.0 43.4L458.1 45.2L460.1 47.0L462.2 48.8L464.3 50.8L466.4 52.8L468.5 54.8L470.6 56.9L472.7 59.1L474.8 61.3L476.9 63.5L479.0 65.7L481.1 68.0L483.2 70.2L485.3 72.5L487.3 74.8L489.4 77.1L491.5 79.3L493.6 81.6L495.7 83.8L497.8 86.0L499.9 88.1L502.0 90.2L504.1 92.3L506.2 94.3L508.3 96.2L510.4 98.1L512.4 99.9L514.5 101.6L516.6 103.3L518.7 104.8L520.8 106.3L522.9 107.7L525.0 109.0L527.1 110.2L529.2 111.3L531.3 112.2L533.4 113.1L535.5 113.9L537.5 114.5L539.6 115.0L541.7 115.5L543.8 115.8L545.9 115.9L548.0 116.0"/><path class="df" d="M46.0 116.0L48.1 111.4L50.2 106.9L52.3 102.4L54.4 97.9L56.5 93.5L58.5 89.1L60.6 84.8L62.7 80.6L64.8 76.5L66.9 72.5L69.0 68.6L71.1 64.9L73.2 61.3L75.3 57.8L77.4 54.5L79.5 51.4L81.6 48.4L83.7 45.7L85.7 43.1L87.8 40.7L89.9 38.5L92.0 36.6L94.1 34.8L96.2 33.3L98.3 32.0L100.4 30.9L102.5 30.1L104.6 29.5L106.7 29.2L108.8 29.0L110.8 29.2L112.9 29.5L115.0 30.1L117.1 30.9L119.2 32.0L121.3 33.3L123.4 34.8L125.5 36.6L127.6 38.5L129.7 40.7L131.8 43.1L133.8 45.7L135.9 48.4L138.0 51.4L140.1 54.5L142.2 57.8L144.3 61.3L146.4 64.9L148.5 68.6L150.6 72.5L152.7 76.5L154.8 80.6L156.9 84.8L158.9 89.1L161.0 93.5L163.1 97.9L165.2 102.4L167.3 106.9L169.4 111.4L171.5 116.0L173.6 120.6L175.7 125.1L177.8 129.6L179.9 134.1L182.0 138.5L184.1 142.9L186.1 147.2L188.2 151.4L190.3 155.5L192.4 159.5L194.5 163.4L196.6 167.1L198.7 170.7L200.8 174.2L202.9 177.5L205.0 180.6L207.1 183.6L209.2 186.3L211.2 188.9L213.3 191.3L215.4 193.5L217.5 195.4L219.6 197.2L221.7 198.7L223.8 200.0L225.9 201.1L228.0 201.9L230.1 202.5L232.2 202.8L234.3 203.0L236.3 202.8L238.4 202.5L240.5 201.9L242.6 201.1L244.7 200.0L246.8 198.7L248.9 197.2L251.0 195.4L253.1 193.5L255.2 191.3L257.3 188.9L259.4 186.3L261.4 183.6L263.5 180.6L265.6 177.5L267.7 174.2L269.8 170.7L271.9 167.1L274.0 163.4L276.1 159.5L278.2 155.5L280.3 151.4L282.4 147.2L284.4 142.9L286.5 138.5L288.6 134.1L290.7 129.6L292.8 125.1L294.9 120.6L297.0 116.0L299.1 111.4L301.2 106.9L303.3 102.4L305.4 97.9L307.5 93.5L309.6 89.1L311.6 84.8L313.7 80.6L315.8 76.5L317.9 72.5L320.0 68.6L322.1 64.9L324.2 61.3L326.3 57.8L328.4 54.5L330.5 51.4L332.6 48.4L334.6 45.7L336.7 43.1L338.8 40.7L340.9 38.5L343.0 36.6L345.1 34.8L347.2 33.3L349.3 32.0L351.4 30.9L353.5 30.1L355.6 29.5L357.7 29.2L359.8 29.0L361.8 29.2L363.9 29.5L366.0 30.1L368.1 30.9L370.2 32.0L372.3 33.3L374.4 34.8L376.5 36.6L378.6 38.5L380.7 40.7L382.8 43.1L384.9 45.7L386.9 48.4L389.0 51.4L391.1 54.5L393.2 57.8L395.3 61.3L397.4 64.9L399.5 68.6L401.6 72.5L403.7 76.5L405.8 80.6L407.9 84.8L409.9 89.1L412.0 93.5L414.1 97.9L416.2 102.4L418.3 106.9L420.4 111.4L422.5 116.0L424.6 120.6L426.7 125.1L428.8 129.6L430.9 134.1L433.0 138.5L435.1 142.9L437.1 147.2L439.2 151.4L441.3 155.5L443.4 159.5L445.5 163.4L447.6 167.1L449.7 170.7L451.8 174.2L453.9 177.5L456.0 180.6L458.1 183.6L460.1 186.3L462.2 188.9L464.3 191.3L466.4 193.5L468.5 195.4L470.6 197.2L472.7 198.7L474.8 200.0L476.9 201.1L479.0 201.9L481.1 202.5L483.2 202.8L485.3 203.0L487.3 202.8L489.4 202.5L491.5 201.9L493.6 201.1L495.7 200.0L497.8 198.7L499.9 197.2L502.0 195.4L504.1 193.5L506.2 191.3L508.3 188.9L510.4 186.3L512.4 183.6L514.5 180.6L516.6 177.5L518.7 174.2L520.8 170.7L522.9 167.1L525.0 163.4L527.1 159.5L529.2 155.5L531.3 151.4L533.4 147.2L535.5 142.9L537.5 138.5L539.6 134.1L541.7 129.6L543.8 125.1L545.9 120.6L548.0 116.0"/>
+<text class="lab" x="556" y="108">sin²x</text><text class="lab d" x="556" y="134">sin 2x</text>
+</svg>
+<figcaption>The worked example plotted: <i>f</i>(<i>x</i>) = sin<sup>2</sup><i>x</i> (solid) and its derivative <i>f</i>′(<i>x</i>) = sin 2<i>x</i> (dashed).</figcaption>
+</figure>
+
+</section>
+<section class="sys" id="m-esad-management-systems">
+<h3><span>3.3</span>ESAD management systems</h3>
+<aside class="note">
+<dl><div><dt>4</dt><dd>systems on one workflow and approval engine</dd></div><div><dt>250</dt><dd>planned users</dd></div><div><dt>3</dt><dd>processes replaced: paper forms, Excel trackers, email approvals</dd></div></dl>
+<p class="built">Workflow design · JavaScript · HTML · CSS · Bootstrap</p>
+<p class="out"><a href="https://esad-services-group.github.io/approvals.html" target="_blank" rel="noopener">Approvals demo</a><a href="https://esad-services-group.github.io/projects.html" target="_blank" rel="noopener">Projects demo</a><a href="https://esad-services-group.github.io/QHSE_demo.html" target="_blank" rel="noopener">Documents demo</a><a href="https://github.com/Esad-Services-Group/Esad-Services-Group.github.io" target="_blank" rel="noopener">Source</a></p>
+</aside>
+<p class="lede">Four internal systems for assets, projects, documents and contracts, built around one shared approval workflow.</p>
+<p>Design and early development for ESAD Services Group in Dhahran. Approvals show what is pending, what is overdue and the average time to a decision; each department keeps a view of its own work.</p>
+<p>The project system tracks work items with assignees, checklists and per-project custom fields. The asset register handles assignment, returns and warranty dates. The document centre takes new documents, change requests and non-conformance reports and tracks reviews as they fall due. The public demos run on sample records.</p>
+<div class="eqn"><p class="eq"><i>t̄</i> = <span class="frac"><span>1</span><span><i>n</i></span></span> <span class="big">∑</span><sub>k</sub> (<i>t</i><sub>decided</sub> − <i>t</i><sub>submitted</sub>)<sub>k</sub></p><p class="gloss">Time to decision, the figure the approvals home reports as a 30-day average.</p></div>
+<figure class="fig wide">
+<a class="frame" href="img/approvals.webp" target="_blank" rel="noopener"><img src="img/approvals.webp" alt="ESAD management systems: Approvals" loading="lazy"></a>
+<figcaption><b></b><span class="cap">ESAD management systems: Approvals.</span> <span class="views">Other views: <button type="button" data-src="img/approvals.webp" data-name="ESAD management systems: Approvals." aria-pressed="true">Approvals</button><button type="button" data-src="img/esad-projects-app.webp" data-name="ESAD management systems: Projects." aria-pressed="false">Projects</button><button type="button" data-src="img/esad-qhse.webp" data-name="ESAD management systems: Documents." aria-pressed="false">Documents</button><button type="button" data-src="img/assets.webp" data-name="ESAD management systems: Assets." aria-pressed="false">Assets</button></span></figcaption>
+</figure>
+
+
+</section>
+<section class="sys" id="m-djaodjin-survey-platform">
+<h3><span>3.4</span>DjaoDjin platform</h3>
+<aside class="note">
+<dl><div><dt>45+</dt><dd>power companies on the platform</dd></div><div><dt>3</dt><dd>open-source packages contributed to</dd></div><div><dt>3</dt><dd>export formats: CSV, PPTX, DOCX</dd></div></dl>
+<p class="built">Python · Django · Django REST Framework · Vue.js · Stripe</p>
+<p class="out"><a href="https://github.com/djaodjin/djaopsp" target="_blank" rel="noopener">djaopsp</a><a href="https://github.com/djaodjin/djaodjin-saas" target="_blank" rel="noopener">djaodjin-saas</a><a href="https://github.com/djaodjin/djaodjin-pages" target="_blank" rel="noopener">djaodjin-pages</a><a href="https://github.com/djaodjin/djaoapp" target="_blank" rel="noopener">djaoapp</a></p>
+</aside>
+<p class="lede">Survey, analytics and billing features for an ESG reporting platform used by 45+ California power companies.</p>
+<p>Ten months as a software developer on a San Francisco team whose platform is built in the open. The work spanned the survey product, the billing package underneath it and the account gateway in front of it.</p>
+
+
+
+<p class="runin"><b>Surveys and analytics.</b> Survey workflows, learning-progress tracking and the analytics views built on the answers.</p>
+<p class="runin"><b>Data exchange.</b> Import and export between the platform and spreadsheets, presentations and documents.</p>
+<p class="runin"><b>Billing.</b> Multi-currency support, financial reporting and usage alerts on the Stripe-based subscription system.</p>
+<p class="runin"><b>Accounts and access.</b> REST APIs and interfaces for account management and role-based access.</p>
+</section>
+</section>
+
+<section id="m-catalogue">
+<h2><span>4</span>Catalogue</h2>
+<p>The 20 other projects with something to show, grouped by kind. Each entry opens.</p>
+<div class="cat wide">
+<h3 class="kind">Web &amp; SaaS</h3>
+<details id="m-outreach-crm"><summary><b>Outreach CRM</b><span>Single-user CRM for cold email: it personalises, sends from Gmail, follows up in the same thread and tracks replies through to a deal.</span><i>Python · Django · Gmail (SMTP, IMAP)</i></summary>
+<div class="more">
+<p>Leads arrive by hand, CSV import or a browser bookmarklet. Imports reject invalid addresses, domains with no MX record, duplicates and suppressed addresses, and list what was skipped.</p><p>A worker wakes every 30 seconds and sends at most one email, only when every rule passes: a random 5 to 15 minute gap since the last send, a daily cap that starts at 25 and rises to 50, business hours on a weekday in the recipient’s own time zone, no US federal holidays, and nothing already sent to that company today.</p><p>The inbox check reads Gmail over IMAP. A reply opens a deal, an unsubscribe suppresses the address and its domain permanently, and a bounce suppresses the address. If more than 3% of the last 50 sends bounce, sending pauses itself. Locally nothing is sent: the worker logs the recipient and subject and reads a fake mailbox.</p>
+
+
+</div></details>
+<details id="m-razerio"><summary><b>RazerIO</b><span>Social network for professionals, with company pages, a job board, messaging and three separate feeds.</span><i>Python · Django · allauth</i></summary>
+<div class="more">
+<p>Built entirely in Django, without a separate API layer. Sign-up runs through Google or GitHub. There are three feeds: friends, coworkers at the same company, and everyone in the same country.</p><p>A public company’s page fills itself in from its stock ticker. Verified employees can post in the company feed, create job listings and leave anonymous reviews. The job board is cached to keep search fast, and a leaderboard ranks companies by a score built from financials and reviews.</p><p>Also includes group threads of up to 50 members, project showcases and user-run newspapers with anonymous comments. An experiment that was never deployed.</p>
+<p class="out"><a href="https://github.com/Deep-Chill/RazerIO-Social-Network" target="_blank" rel="noopener">Source</a></p>
+
+</div></details>
+<details id="m-41664"><summary><b>41664</b><span>Platform for booking paid video meetings with service providers.</span><i>Python · Django · Django REST Framework</i></summary>
+<div class="more">
+<p>Separate interfaces for providers and customers, real-time booking synchronised with Google Calendar, and payment handling through Stripe, on top of profiles, settings and social sign-in. Development is paused.</p>
+
+
+</div></details>
+<details id="m-cims-3pl"><summary><b>Cims 3PL website</b><span>Website for a Houston fulfillment company. Organic traffic grew approximately 1,600% year over year.</span><i>WordPress · Elementor · SEO</i></summary>
+<div class="more">
+<p>Built and maintained alongside a role in the warehouse itself, so the service pages on storage, packaging and shipping were written from the questions customers actually asked.</p>
+<p class="out"><a href="https://cimsuppliers.com/" target="_blank" rel="noopener">Visit site</a></p>
+<div class="thumbs"><a href="img/cims-full.webp" target="_blank" rel="noopener"><img src="img/cims-full.webp" alt="Cims 3PL website: Full page" loading="lazy"><span>Full page</span></a></div>
+</div></details>
+<details id="m-esad-it-hub"><summary><b>ESAD IT Hub</b><span>Arabic and English portal for employee IT services.</span><i>HTML · CSS · JavaScript</i></summary>
+<div class="more">
+<p>One page for support requests, business applications, the phone book, room booking, templates and announcements. The Arabic version mirrors the layout for right-to-left reading. A second version is built to sit inside a SharePoint page.</p>
+<p class="out"><a href="https://esad-services-group.github.io/IT_Hub_EN.html" target="_blank" rel="noopener">English</a><a href="https://esad-services-group.github.io/IT_Hub_AR.html" target="_blank" rel="noopener">Arabic</a></p>
+<div class="thumbs"><a href="img/IT_Hub_EN.webp" target="_blank" rel="noopener"><img src="img/IT_Hub_EN.webp" alt="ESAD IT Hub: English" loading="lazy"><span>English</span></a><a href="img/IT_Hub_AR.webp" target="_blank" rel="noopener"><img src="img/IT_Hub_AR.webp" alt="ESAD IT Hub: Arabic" loading="lazy"><span>Arabic</span></a><a href="img/esad-sharepoint.webp" target="_blank" rel="noopener"><img src="img/esad-sharepoint.webp" alt="ESAD IT Hub: SharePoint version" loading="lazy"><span>SharePoint version</span></a></div>
+</div></details>
+<details id="m-esad-community-programs"><summary><b>ESAD community programs</b><span>English and Arabic page for ESAD’s social responsibility programs in Saudi Arabia.</span><i>HTML · CSS · JavaScript</i></summary>
+<div class="more">
+<p>Brings the mission, the program videos and the partner organisations into one page.</p>
+<p class="out"><a href="https://nbukhari1996.github.io/csr_index.html" target="_blank" rel="noopener">English</a><a href="https://nbukhari1996.github.io/csr_index_ar.html" target="_blank" rel="noopener">Arabic</a><a href="https://github.com/nbukhari1996/EsadCSR" target="_blank" rel="noopener">Source</a></p>
+<div class="thumbs"><a href="img/csr.webp" target="_blank" rel="noopener"><img src="img/csr.webp" alt="ESAD community programs: Page" loading="lazy"><span>Page</span></a></div>
+</div></details>
+<details id="m-stream-viewer"><summary><b>Stream Viewer</b><span>Single-file stream player with its own live chat, read straight from Twitch IRC.</span><i>JavaScript · Twitch IRC · WebSockets</i></summary>
+<div class="more">
+<p>One HTML file with no build step. It connects to chat over a WebSocket, parses the IRC messages itself and renders them beside the player, with an adjustable chat width, text size and light or dark theme.</p>
+
+
+</div></details>
+<details id="m-deepchill-software"><summary><b>DeepChill Software</b><span>Software services site built as one expandable outline rather than pages.</span><i>WordPress · Custom theme · JavaScript</i></summary>
+<div class="more">
+<p>A text-first interface of collapsible sections with a dark mode and optional character counts per section, on a custom theme.</p>
+<p class="out"><a href="https://deep-chill.com/" target="_blank" rel="noopener">Visit site</a></p>
+<div class="thumbs"><a href="img/deep.webp" target="_blank" rel="noopener"><img src="img/deep.webp" alt="DeepChill Software: Services" loading="lazy"><span>Services</span></a></div>
+</div></details>
+<h3 class="kind">Data &amp; visualization</h3>
+<details id="m-football-elo"><summary><b>International football ratings</b><span>Elo ratings for national teams, calculated from roughly 45,000 international matches going back to 1872.</span><i>Python · Pandas · Plotly</i></summary>
+<div class="more">
+<p>Every team starts level and both ratings move after each match by the gap between the expected and the actual result. Plotting the history of today’s top teams makes it possible to compare runs of form across eras.</p>
+<p class="out"><a href="https://github.com/Deep-Chill/Football-Teams-Elo-Visualization" target="_blank" rel="noopener">Source</a></p>
+<div class="thumbs"><a href="img/football.png" target="_blank" rel="noopener"><img src="img/football.png" alt="International football ratings: Elo history" loading="lazy"><span>Elo history</span></a></div>
+</div></details>
+<details id="m-twitch-chat-activity"><summary><b>Twitch chat activity</b><span>Web app that turns the chat of a recorded stream into an interactive timeline of viewer activity.</span><i>Python · Flask · Pandas</i></summary>
+<div class="more">
+<p>Given a recording’s URL, it downloads the chat history and plots messages over time with rolling averages over 15 seconds, one minute and five minutes, which separates a brief burst from a sustained rise.</p><p>Very active chats could outrun the host’s 30-second request limit; that constraint is documented in the repository.</p>
+<p class="out"><a href="https://github.com/Deep-Chill/Twitch-chat-activity-visualizer" target="_blank" rel="noopener">Source</a></p>
+<div class="thumbs"><a href="img/twitch.webp" target="_blank" rel="noopener"><img src="img/twitch.webp" alt="Twitch chat activity: Rolling averages" loading="lazy"><span>Rolling averages</span></a></div>
+</div></details>
+<details id="m-aoe2-player-improvement"><summary><b>Player improvement study</b><span>Which of the top 200 Age of Empires II players improved most over two years.</span><i>Python · Pandas · AoE2.net API</i></summary>
+<div class="more">
+<p>Starts from the top 10,000 ladder, removes alternate accounts from the top 200, treats returning players fairly, and ignores the first 100 matches of any account created inside the window.</p><p>The average top-200 player gained 424 rating points between June 2020 and July 2022; the fastest climbers gained more than 800.</p>
+<p class="out"><a href="https://github.com/Deep-Chill/Fastest-improving-top-200-Age-of-Empires-2-players" target="_blank" rel="noopener">Source</a></p>
+<div class="thumbs"><a href="img/aoe2-1.webp" target="_blank" rel="noopener"><img src="img/aoe2-1.webp" alt="Player improvement study: Results" loading="lazy"><span>Results</span></a></div>
+</div></details>
+<details id="m-nba-player-ratings"><summary><b>NBA player ratings</b><span>Attempt at an Elo-style rating for individual players, from every NBA game since 2014.</span><i>Python · Pandas · Plotly</i></summary>
+<div class="more">
+<p>Player efficiency rating, win shares, value over replacement and box plus/minus were studied first; the final method was a custom one built on those.</p><p>It accounts for how a team performs with and without a player, and for usage rate, since more time on the ball inflates raw totals. Building ratings from player-tracking data was explored and dropped as too time-intensive.</p>
+
+
+</div></details>
+<h3 class="kind">AI &amp; ML</h3>
+<details id="m-gpu-neural-network"><summary><b>GPU neural network prototype</b><span>Experimental network laid out as a 64 × 64 × 32 grid of weights, updated on the GPU through OpenCL.</span><i>Python · OpenCL · PyOpenCL</i></summary>
+<div class="more">
+<p>131,072 signed integer weights, with 256 input and 256 output positions at the centre of the grid. Layers are given different timescales, so deeper layers update at longer intervals than shallow ones. A research prototype rather than a finished model.</p>
+
+
+</div></details>
+<details id="m-neural-network-library"><summary><b>Neural network library</b><span>Small deep-learning library written from scratch for experimentation.</span><i>Python · NumPy</i></summary>
+<div class="more">
+<p>Tensors, fully connected and activation layers, and loss functions, tied together by a training loop. Written to understand backpropagation by implementing it.</p>
+<p class="out"><a href="https://github.com/Deep-Chill/DL-Library" target="_blank" rel="noopener">Source</a></p>
+
+</div></details>
+<details id="m-news-article-analyzer"><summary><b>News article analyzer</b><span>Reading tool that separates what a news article states from what it argues.</span><i>Python · Django · Vue 3</i></summary>
+<div class="more">
+<p>Extracts the article text, then uses a language model to pull out the factual statements, give historical context, list claims and counterclaims, and point to primary sources for further reading.</p>
+
+
+</div></details>
+<h3 class="kind">Automation &amp; CLI</h3>
+<details id="m-document-archive-crawler"><summary><b>Document archive crawler</b><span>Command-line crawler that walks nested document libraries and produces an auditable inventory.</span><i>Python · Requests · BeautifulSoup</i></summary>
+<div class="more">
+<p>For each file it records the source, folder path, size, posting date, crawl time and a SHA-256 digest of the contents. Files inside zip archives keep a reference to their parent.</p><p>A meeting date is parsed out of file names and paths in five formats and kept separately from the posting date, because the two often differ. Requests are throttled, and a cutoff date limits how far back a run goes.</p>
+
+
+</div></details>
+<details id="m-shopify-contact-assistant"><summary><b>Shopify contact assistant</b><span>Two-stage automation that collects Shopify store addresses, then opens and fills each store’s contact form.</span><i>Python · Selenium · BeautifulSoup</i></summary>
+<div class="more">
+<p>The first script gathers store URLs into a CSV. The second visits each store, finds its contact page and fills the form. When a CAPTCHA or an error needs a person, it plays a sound and waits; the operator reviews and submits.</p>
+<p class="out"><a href="https://github.com/Deep-Chill/Shopify-Store-Contact-Automator" target="_blank" rel="noopener">Source</a></p>
+
+</div></details>
+<details id="m-game-request-automation"><summary><b>Game request automation</b><span>Service that carried out in-game actions for allied players in eRepublik, on request and after payment.</span><i>Python · AWS · Selenium</i></summary>
+<div class="more">
+<p>Players submitted requests through a form. A worker on AWS verified who was asking and that the in-game payment had arrived, then carried out the action at once.</p><p>The game’s API was too limited for this, so the worker drove a browser session instead.</p>
+
+
+</div></details>
+<details id="m-django-starter-kit"><summary><b>Django Starter Kit</b><span>Project template with accounts, social sign-in and an API already in place.</span><i>Django · Django REST Framework · allauth</i></summary>
+<div class="more">
+<p>A profile is created for each new user by a signal. Password changes, email management and connected social accounts are wired up, and allauth’s forms are styled. A management command renames the whole project in one step.</p>
+<p class="out"><a href="https://github.com/Deep-Chill/DjangoStarterKit" target="_blank" rel="noopener">Source</a></p>
+
+</div></details>
+<h3 class="kind">Design &amp; consulting</h3>
+<details id="m-esad-mobile-qa"><summary><b>ESAD mobile app QA</b><span>Pre-launch QA on two ESAD mobile apps: more than 85 defects logged and ranked by severity, with a screen-by-screen UX review of the consumer app.</span><i>Quality assurance · Android · Mobile UI/UX</i></summary>
+<div class="more">
+<p>Every finding is tagged by severity; 16 were high-priority and one was critical. The review of the consumer app, Hader Pro, runs from onboarding and guest browsing through sign-up, address selection and checkout, and was followed by new interface designs.</p><p>It also checked the data the sign-up form collects against Google Play’s user-data policy and Saudi Arabia’s data-protection law.</p>
+
+
+</div></details>
+</div>
+<p class="minor"><b>Minor works.</b> TheCryptoWiki · Chess improvement analysis · Strategy game openings · Gemini file CLI · Discord chatbot · Facial feature model · Machine-learning algorithms from scratch · Kick chat extension · Code analysis extension · Currency monitoring bot · Pallet calculator · Freebieflow · Livestream channel concept</p>
+</section>
+
+<section id="m-methods">
+<h2><span>5</span>Methods</h2>
+<table class="tab wide">
+<caption><b></b>Languages, frameworks and tools in regular use.</caption>
+<tbody>
+<tr><th>Languages</th><td>Python, JavaScript, C, Dart, SQL, X++</td></tr>
+<tr><th>Web &amp; APIs</th><td>Django, Django REST Framework, Flask, HTMX, Vue, Bootstrap, HTML, CSS, allauth, Firebase</td></tr>
+<tr><th>Data &amp; maps</th><td>PostgreSQL, PostGIS, GeoDjango, MapLibre GL JS, Three.js, Pandas, Plotly, Matplotlib, ECharts</td></tr>
+<tr><th>Scientific computing</th><td>NumPy, SciPy, SymPy, Pint, scikit-learn, OpenCL, PyOpenCL, KaTeX, MathLive</td></tr>
+<tr><th>Automation &amp; testing</th><td>Selenium, BeautifulSoup, Requests, Playwright, pytest, GitHub Actions</td></tr>
+<tr><th>Platforms &amp; integrations</th><td>Stripe, Google Calendar, Gmail, OpenAI, Gemini, AWS, Railway, Dynamics 365 F&amp;O, SharePoint</td></tr>
+<tr><th>Mobile, design &amp; publishing</th><td>Flutter, Figma, WordPress, Elementor, MediaWiki, Google Analytics, Search Console</td></tr>
+</tbody>
+</table>
+<p class="edu"><b>Education.</b> Houston Community College: Associate of Science, Physics, 2017. Northern Illinois University: Coursework towards B.S. Physics, 2017 – 2019.</p>
+</section>
+
+<section id="m-correspondence">
+<h2><span>6</span>Correspondence</h2>
+<p class="reach"><a href="mailto:nbukhari1996@gmail.com">nbukhari1996@gmail.com</a><a href="https://github.com/nbukhari1996-personal" target="_blank" rel="noopener">GitHub</a><a href="Noman-Shah-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></p>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>
