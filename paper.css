@@ -128,7 +128,6 @@ figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft);max-width:46rem
 .tabs button:hover{border-color:var(--faint);color:var(--ink)}
 .tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .tbl{counter-increment:tab;margin-top:2rem;max-width:34rem}
-.tbl.wide{overflow-x:auto;max-width:none;margin-top:1.5rem}
 .tbl table{border-block:2px solid var(--ink)}
 .tbl th,.tbl td{padding:.4rem .75rem .4rem 0;text-align:left;vertical-align:baseline}
 .tbl thead th{border-bottom:1px solid var(--ink);font-weight:600}
@@ -166,9 +165,6 @@ figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft);max-width:46rem
 .trace{margin-top:1.75rem;max-width:52rem;font-size:.9375rem;color:var(--soft)}
 .trace b{color:var(--ink);font-weight:600}
 
-/* Education */
-.plain{margin-top:2.5rem;font-size:1.15rem}
-
 @media (max-width:62rem){
   .side{position:static;width:auto;border-right:0;border-bottom:1px solid var(--rule);gap:1rem;padding:1.25rem}
   .side nav ol ol{display:none}
@@ -203,7 +199,5 @@ figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft);max-width:46rem
 .tools li{padding:.2rem .55rem;border:1px solid var(--rule);background:var(--side);font:400 .8125rem/1.5 var(--mono)}
 
 @media(max-width:26rem){
-  .tbl.wide tr{display:grid;gap:.1rem;padding-block:.65rem}
-  .tbl.wide th,.tbl.wide td{white-space:normal;padding:0}
   .card{padding:1rem;overflow-wrap:anywhere}
 }
