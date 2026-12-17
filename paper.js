@@ -11,7 +11,7 @@ for (const fig of document.querySelectorAll('.shots')) {
   }))
 }
 
-// Chart of projects: selecting an entry shows its write-up underneath.
+// Projects: selecting an entry shows its write-up underneath.
 const reading = document.querySelector('#reading')
 const cells = [...document.querySelectorAll('.el')]
 function show(cell, scroll) {

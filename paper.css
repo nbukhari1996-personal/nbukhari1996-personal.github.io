@@ -1,4 +1,4 @@
-/* Lab: a lab-report layout. Standalone; does not build on style.css. */
+/* Paper */
 @font-face{font-family:"IBM Plex Sans";src:url(fonts/plex-sans.woff2) format("woff2");font-weight:100 700;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -147,11 +147,7 @@ figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft);max-width:46rem
 .trace{margin-top:1.75rem;max-width:52rem;font-size:.9375rem;color:var(--soft)}
 .trace b{color:var(--ink);font-weight:600}
 
-/* Experience */
-.post{margin-top:2rem}
-.post ul{margin-top:.6rem;max-width:48rem;color:var(--soft)}
-.post li{position:relative;padding-left:1.1rem;margin-top:.4rem}
-.post li::before{content:"";position:absolute;left:0;top:.75em;width:.4rem;height:1px;background:var(--faint)}
+/* Education */
 .plain{margin-top:2.5rem;font-size:1.15rem}
 
 @media (max-width:62rem){
@@ -176,11 +172,6 @@ figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft);max-width:46rem
 .see{display:flex;flex-wrap:wrap;gap:.2rem 1.25rem;font-size:.9375rem}
 .see a{color:var(--ink);font-weight:500}
 @media (max-width:62rem){.areas li{grid-template-columns:2rem minmax(0,1fr)}.areas h3,.areas p{grid-column:2;grid-row:auto}}
-
-/* Positions: role, period and place on one line under the organisation */
-.meta{display:flex;flex-wrap:wrap;gap:.1rem 1.25rem;margin-top:.25rem;font-size:.9375rem;color:var(--soft)}
-.meta b{color:var(--ink);font-weight:600}
-.meta span{font-family:var(--mono);font-size:.8125rem;line-height:1.85}
 
 /* Tools: one block per group, one chip per tool */
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1.75rem 2.5rem;margin-top:1.75rem}
