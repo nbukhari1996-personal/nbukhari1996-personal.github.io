@@ -67,9 +67,26 @@ h3{font:600 1.3rem/1.25 var(--serif)}
 .lede{margin-top:.4rem;max-width:44rem;font:italic 400 1.125rem/1.5 var(--serif)}
 
 /* A study */
-.exp{padding-top:2.75rem}
-.exp + .exp{margin-top:2.75rem;border-top:1px solid var(--rule)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:2.5rem;align-items:start;margin-top:1.5rem}
+.feature-head,.choices{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem}
+.feature-head>a{font-size:.94rem;color:var(--mark)}
+.choices{margin-top:1.25rem;border-block:1px solid var(--rule);gap:0 1rem;justify-content:flex-start}
+.choices a{padding:.65rem 0;text-decoration:none;color:var(--soft);border-bottom:2px solid transparent;font-size:.95rem}
+.choices span{font:400 .8rem var(--mono);margin-right:.5rem;color:var(--mark)}
+.choices a[aria-current],.choices a:hover{color:var(--ink);border-color:var(--mark)}
+.overview .prose{margin-top:1rem}
+.overview .links{overflow-wrap:anywhere}
+.exp details{margin-top:1.25rem;border-top:1px solid var(--rule)}
+.exp summary{cursor:pointer;padding-top:.8rem;font-weight:500;color:var(--mark)}
+.exp details .tbl{overflow-x:auto}
+.exp details .eqn{margin:0;overflow-x:auto}
+@media(max-width:40rem){
+  .choices{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .choices a{font-size:.875rem}
+  .choices span{display:block}
+  section{padding-block:2rem}
+}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.5rem;align-items:start;margin-top:1.5rem}
 .prose p{color:var(--soft);max-width:40rem}
 .prose p + p{margin-top:.9rem}
 body{counter-reset:fig tab eq}
@@ -101,8 +118,8 @@ caption{caption-side:top;text-align:left;padding-bottom:.4rem;font:400 .8125rem 
 .qty tr + tr th,.qty tr + tr td{border-top:1px solid var(--rule)}
 
 /* Figures */
-.shots{counter-increment:fig;margin-top:2rem}
-.frame{display:block;border:1px solid var(--rule);background:var(--side)}
+.shots{counter-increment:fig}
+.frame{cursor:zoom-in;display:block;border:1px solid var(--rule);background:var(--side)}
 .frame img{width:100%;aspect-ratio:1440/940;object-fit:contain}
 figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft);max-width:46rem}
 .shots figcaption::before{content:"Fig. " counter(fig) "\2002";font:500 .8125rem var(--mono);color:var(--mark)}
@@ -111,7 +128,7 @@ figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft);max-width:46rem
 .tabs button:hover{border-color:var(--faint);color:var(--ink)}
 .tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .tbl{counter-increment:tab;margin-top:2rem;max-width:34rem}
-.tbl.wide{max-width:none;margin-top:1.5rem}
+.tbl.wide{overflow-x:auto;max-width:none;margin-top:1.5rem}
 .tbl table{border-block:2px solid var(--ink)}
 .tbl th,.tbl td{padding:.4rem .75rem .4rem 0;text-align:left;vertical-align:baseline}
 .tbl thead th{border-bottom:1px solid var(--ink);font-weight:600}
@@ -141,9 +158,11 @@ figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft);max-width:46rem
 .card .cat{font-size:.8125rem;font-weight:500;color:var(--hue)}
 .card h3{margin-top:.15rem}
 .card > p:not(.cat,.lede,.stack,.links){margin-top:.8rem;max-width:46rem;color:var(--soft)}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.8rem;margin-top:1.25rem}
-.thumbs a{text-decoration:none;font-size:.8125rem;color:var(--faint)}
-.thumbs img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top left;border:1px solid var(--rule);background:var(--bg);margin-bottom:.3rem}
+.gallery{margin-top:1.25rem}
+@media (min-width:70rem){
+  .card:has(.gallery){display:flow-root}
+  .gallery{float:right;width:50%;margin:0 0 0 2rem}
+}
 .trace{margin-top:1.75rem;max-width:52rem;font-size:.9375rem;color:var(--soft)}
 .trace b{color:var(--ink);font-weight:600}
 
@@ -157,7 +176,11 @@ figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft);max-width:46rem
   .side nav a{padding-left:0;border-left:0}
   .out{flex-direction:row;gap:1.25rem;margin-top:0}
   main{margin-left:0}
-  .cols{grid-template-columns:1fr;gap:1.5rem}
+  .cols{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .overview{display:contents}
+  .overview .lede{margin-top:-.9rem}
+  .overview .prose,.overview .stack,.overview .links{margin-top:0}
+  .exp .shots{grid-row:3;margin:0}
   .parts{columns:1}
   .period{grid-template-columns:1fr;gap:.35rem}
   .period h3{padding-top:.5rem}
@@ -174,7 +197,13 @@ figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--soft);max-width:46rem
 @media (max-width:62rem){.areas li{grid-template-columns:2rem minmax(0,1fr)}.areas h3,.areas p{grid-column:2;grid-row:auto}}
 
 /* Tools: one block per group, one chip per tool */
-.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1.75rem 2.5rem;margin-top:1.75rem}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr));gap:1.75rem 2.5rem;margin-top:1.75rem}
 .tools h3{padding-bottom:.4rem;border-bottom:2px solid var(--ink);font:600 .9375rem var(--sans)}
 .tools ul{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
 .tools li{padding:.2rem .55rem;border:1px solid var(--rule);background:var(--side);font:400 .8125rem/1.5 var(--mono)}
+
+@media(max-width:26rem){
+  .tbl.wide tr{display:grid;gap:.1rem;padding-block:.65rem}
+  .tbl.wide th,.tbl.wide td{white-space:normal;padding:0}
+  .card{padding:1rem;overflow-wrap:anywhere}
+}
